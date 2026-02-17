@@ -1,0 +1,1717 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ANANDI Dental | About Us</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        /* CSS Variables */
+        :root {
+            --primary: #00b4d8;
+            --primary-dark: #0096c7;
+            --secondary: #ff9e00;
+            --accent: #90e0ef;
+            --dark: #1d3557;
+            --light: #f8f9fa;
+            --gray: #6c757d;
+            --white: #ffffff;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            --emergency: #ff4757;
+        }
+
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.7;
+            color: var(--dark);
+            background-color: var(--light);
+            overflow-x: hidden;
+            padding-top: 80px;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            text-align: center;
+            gap: 8px;
+            position: relative;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: 0.5s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: var(--white);
+            box-shadow: 0 4px 15px rgba(0, 180, 216, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 180, 216, 0.4);
+        }
+
+        .btn-emergency {
+            background: linear-gradient(135deg, var(--emergency), #ff3838);
+            color: var(--white);
+            box-shadow: 0 4px 15px rgba(255, 71, 87, 0.3);
+        }
+
+        .btn-emergency:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 71, 87, 0.4);
+        }
+
+        .section {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: clamp(1.8rem, 5vw, 2.8rem);
+            color: var(--dark);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            bottom: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .section-title p {
+            color: var(--gray);
+            max-width: 600px;
+            margin: 25px auto 0;
+            font-size: clamp(0.95rem, 2vw, 1.1rem);
+            line-height: 1.6;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: var(--transition);
+            padding: 10px 0;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0;
+        }
+
+        /* Left side: Logo */
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 10px rgba(0, 180, 216, 0.3);
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-text h1 {
+            font-size: 1.8rem;
+            color: var(--dark);
+            line-height: 1;
+        }
+
+        .logo-text span {
+            font-size: 0.9rem;
+            color: var(--primary);
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+
+        /* Navigation Menu */
+        .nav-menu {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .nav-menu li {
+            position: relative;
+        }
+
+        .nav-menu a {
+            font-weight: 600;
+            transition: var(--transition);
+            position: relative;
+            padding: 8px 0;
+            font-size: 0.95rem;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            bottom: 0;
+            left: 0;
+            border-radius: 3px;
+            transition: var(--transition);
+        }
+
+        .nav-menu a:hover {
+            color: var(--primary);
+        }
+
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+
+        /* Right side: Menu Toggle + Book Appointment Button */
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .nav-cta {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .phone-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            color: var(--primary);
+            transition: var(--transition);
+        }
+
+        .phone-link:hover {
+            color: var(--primary-dark);
+        }
+
+        /* Menu Toggle Button */
+        .nav-toggle {
+            display: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--dark);
+            background: none;
+            border: none;
+            padding: 5px;
+            z-index: 1001;
+        }
+
+        /* Book Appointment Button - Hidden on Mobile */
+        .appointment-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Dropdown Menu */
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: var(--white);
+            min-width: 200px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            padding: 10px 0;
+            z-index: 1000;
+            opacity: 0;
+            transform: translateY(-10px);
+            transition: opacity 0.3s, transform 0.3s;
+        }
+
+        .dropdown-content a {
+            display: block;
+            padding: 12px 20px;
+            color: var(--dark);
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+
+        .dropdown-content a:hover {
+            background-color: rgba(0, 180, 216, 0.1);
+            color: var(--primary);
+            padding-left: 25px;
+        }
+
+        .dropdown.active .dropdown-content {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .dropdown-arrow {
+            transition: var(--transition);
+            font-size: 0.8rem;
+            margin-left: 5px;
+        }
+
+        .dropdown.active .dropdown-arrow {
+            transform: rotate(180deg);
+        }
+
+        /* Mobile overlay when menu is open */
+        .mobile-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+        }
+        
+        .mobile-overlay.active {
+            display: block;
+        }
+
+        /* Section Spacing Fix */
+        #about-clinic,
+        #about-doctor {
+            scroll-margin-top: 100px;
+        }
+
+        /* UPDATED: About Clinic Section - Modern Design */
+        .about-clinic-section {
+            background: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .clinic-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin: 60px auto;
+            max-width: 1000px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 40px 20px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.6s;
+        }
+
+        .stat-card:hover::before {
+            transform: translateX(100%);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px) scale(1.05);
+        }
+
+        .counting-number {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            margin-bottom: 10px;
+            font-family: 'Montserrat', sans-serif;
+            color: white;
+            display: inline-block;
+        }
+
+        .stat-text {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .clinic-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .feature-card {
+            background: var(--white);
+            padding: 40px 30px;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            border: 2px solid transparent;
+            transition: var(--transition);
+            text-align: center;
+            position: relative;
+        }
+
+        .feature-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(0, 180, 216, 0.15);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            color: white;
+            font-size: 2rem;
+            transition: var(--transition);
+        }
+
+        .feature-card:hover .feature-icon {
+            transform: rotateY(180deg) scale(1.1);
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        .feature-card p {
+            color: var(--gray);
+            line-height: 1.6;
+        }
+
+        /* Timeline Style */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--primary), var(--secondary));
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .timeline-item:nth-child(odd) {
+            flex-direction: row-reverse;
+        }
+
+        .timeline-dot {
+            width: 20px;
+            height: 20px;
+            background: var(--primary);
+            border-radius: 50%;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 4px solid white;
+            box-shadow: 0 0 0 4px var(--primary);
+            z-index: 2;
+        }
+
+        .timeline-content {
+            width: 45%;
+            padding: 25px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-right: 5%;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content {
+            margin-left: 5%;
+        }
+
+        .timeline-content h4 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        /* About Doctor Section */
+        .about-doctor-section {
+            background: linear-gradient(135deg, rgba(0, 180, 216, 0.03) 0%, rgba(144, 224, 239, 0.03) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-doctor-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-doctor-text h2 {
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+
+        .about-doctor-text p {
+            margin-bottom: 25px;
+            color: var(--gray);
+        }
+
+        .doctor-features {
+            margin-top: 30px;
+        }
+
+        .feature {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+
+        .feature-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            flex-shrink: 0;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .feature-text h3 {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+
+        .feature-text p {
+            color: var(--gray);
+        }
+
+        .about-doctor-image {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+
+        .about-doctor-image::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0, 180, 216, 0.2), rgba(255, 158, 0, 0.2));
+            z-index: 1;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .about-doctor-image:hover::before {
+            opacity: 1;
+        }
+
+        .about-doctor-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: var(--transition);
+        }
+
+        .about-doctor-image:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--dark) 0%, #14213d 100%);
+            color: var(--white);
+            padding: 80px 0 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--primary) 0%, transparent 70%);
+            top: -100px;
+            right: -100px;
+            opacity: 0.1;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.4rem;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 12px;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 3px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            bottom: 0;
+            left: 0;
+            border-radius: 3px;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            transition: var(--transition);
+            color: #b0b7c3;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-links a:hover {
+            color: var(--white);
+            padding-left: 5px;
+        }
+
+        .footer-links a i {
+            font-size: 0.8rem;
+            color: var(--primary);
+        }
+
+        .footer-contact li {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 18px;
+            color: #b0b7c3;
+        }
+
+        .footer-contact i {
+            margin-right: 12px;
+            color: var(--primary);
+            font-size: 1.1rem;
+            margin-top: 4px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .social-links a {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            font-size: 1.2rem;
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #b0b7c3;
+            font-size: 0.95rem;
+        }
+
+        /* ========== RESPONSIVE STYLES ========== */
+        @media (max-width: 1200px) {
+            .container {
+                width: 95%;
+            }
+            
+            .nav-menu {
+                gap: 25px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            body {
+                padding-top: 70px;
+            }
+            
+            header {
+                padding: 5px 0;
+            }
+            
+            /* Show mobile menu button */
+            .nav-toggle {
+                display: block;
+            }
+            
+            /* Hide desktop navigation */
+            .nav-menu {
+                position: fixed;
+                top: 0;
+                left: -100%;
+                background-color: var(--white);
+                width: 280px;
+                height: 100vh;
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 80px 30px 30px;
+                transition: var(--transition);
+                box-shadow: 5px 0 15px rgba(0, 0, 0, 0.1);
+                gap: 0;
+                overflow-y: auto;
+                z-index: 1000;
+                transform: none;
+                left: -100%;
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .nav-menu li {
+                width: 100%;
+                margin-bottom: 10px;
+            }
+
+            .nav-menu a {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 15px 0;
+                font-size: 1.1rem;
+                border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+                width: 100%;
+            }
+
+            .nav-menu a::after {
+                display: none;
+            }
+
+            /* Hide Book Appointment button on mobile */
+            .appointment-btn {
+                display: none !important;
+            }
+
+            /* Adjust header layout for mobile */
+            .header-left {
+                gap: 15px;
+            }
+            
+            .phone-link {
+                display: none;
+            }
+
+            /* Mobile dropdown styles */
+            .dropdown-content {
+                position: static;
+                display: none;
+                box-shadow: none;
+                background: rgba(0, 180, 216, 0.05);
+                border-radius: 10px;
+                margin-top: 10px;
+                padding: 15px;
+                width: 100%;
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
+
+            .dropdown.active .dropdown-content {
+                display: block;
+            }
+
+            .dropdown-content a {
+                padding: 10px 15px;
+                border-bottom: 1px solid rgba(0, 0, 0, 0.03);
+                font-size: 0.95rem;
+            }
+
+            .dropdown-content a:last-child {
+                border-bottom: none;
+            }
+
+            .dropdown-content a:hover {
+                background: rgba(0, 180, 216, 0.1);
+            }
+
+            .dropdown-arrow {
+                transition: var(--transition);
+            }
+
+            .dropdown.active .dropdown-arrow {
+                transform: rotate(180deg);
+            }
+
+            /* About section responsive */
+            .about-doctor-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .section-title h2 {
+                font-size: 2.2rem;
+            }
+
+            .logo-text h1 {
+                font-size: 1.6rem;
+            }
+
+            .logo-icon {
+                width: 45px;
+                height: 45px;
+                font-size: 1.3rem;
+            }
+            
+            .btn {
+                padding: 12px 25px;
+                font-size: 0.95rem;
+            }
+
+            .timeline::before {
+                left: 30px;
+            }
+
+            .timeline-item {
+                flex-direction: row !important;
+            }
+
+            .timeline-dot {
+                left: 30px;
+            }
+
+            .timeline-content {
+                width: calc(100% - 80px);
+                margin-left: 80px !important;
+                margin-right: 0 !important;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding-top: 65px;
+            }
+            
+            .section {
+                padding: 80px 0;
+            }
+
+            .section-title h2 {
+                font-size: 2rem;
+            }
+
+            .section-title p {
+                font-size: 1rem;
+            }
+
+            .nav-menu {
+                width: 250px;
+            }
+
+            .logo-text h1 {
+                font-size: 1.5rem;
+            }
+
+            .logo-text span {
+                font-size: 0.8rem;
+            }
+            
+            .header-left {
+                gap: 10px;
+            }
+
+            .clinic-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .counting-number {
+                font-size: 2.5rem;
+            }
+
+            .feature {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+
+            .feature-icon {
+                margin-right: 0;
+            }
+        }
+
+        @media (max-width: 576px) {
+            body {
+                padding-top: 60px;
+            }
+            
+            .section {
+                padding: 60px 0;
+            }
+            
+            .section-title {
+                margin-bottom: 40px;
+            }
+            
+            .section-title h2 {
+                font-size: 1.8rem;
+                margin-bottom: 10px;
+            }
+
+            .section-title p {
+                font-size: 0.95rem;
+                margin-top: 15px;
+            }
+
+            .nav-menu {
+                width: 220px;
+                padding: 70px 20px 20px;
+            }
+
+            .nav-menu a {
+                font-size: 1rem;
+            }
+
+            .header-container {
+                padding: 0;
+            }
+
+            .logo {
+                gap: 8px;
+            }
+
+            .logo-icon {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2rem;
+            }
+
+            .logo-text h1 {
+                font-size: 1.4rem;
+            }
+            
+            .btn-primary {
+                font-size: 0.9rem;
+                padding: 10px 20px;
+            }
+
+            .clinic-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .about-doctor-text h2 {
+                font-size: 2rem;
+            }
+
+            .footer-column {
+                text-align: center;
+            }
+
+            .footer-column h3::after {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+
+            .feature-card {
+                padding: 30px 20px;
+            }
+
+            .timeline-content {
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            body {
+                padding-top: 55px;
+            }
+            
+            .section-title h2 {
+                font-size: 1.6rem;
+            }
+
+            .logo-text h1 {
+                font-size: 1.3rem;
+            }
+
+            .logo-icon {
+                width: 35px;
+                height: 35px;
+                font-size: 1.1rem;
+            }
+            
+            .nav-toggle {
+                font-size: 1.6rem;
+            }
+            
+            .container {
+                width: 92%;
+            }
+            
+            .btn {
+                padding: 10px 20px;
+                font-size: 0.9rem;
+            }
+            
+            .header-left {
+                gap: 8px;
+            }
+        }
+        
+        /* Animation Classes */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .scale-in {
+            opacity: 0;
+            transform: scale(0.9);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .scale-in.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Mobile Overlay -->
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+    
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <!-- Left Side: Logo -->
+            <div class="header-left">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-tooth"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>ANANDI</h1>
+                        <span>DENTAL CLINIC</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Navigation Menu -->
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="home.html">Home</a></li>
+                <li><a href="service.html">Services</a></li>
+                <li class="dropdown" id="aboutDropdown">
+                    <a href="about.html">
+                        About 
+                        <span class="dropdown-arrow"><i class="fas fa-chevron-down"></i></span>
+                    </a>
+                    <div class="dropdown-content">
+                        <a href="#about-clinic">About Clinic</a>
+                        <a href="#about-doctor">About Doctor</a>
+                    </div>
+                </li>
+                <li class="dropdown" id="mediaDropdown">
+                    <a href="gallery.html">
+                        Media 
+                        <span class="dropdown-arrow"><i class="fas fa-chevron-down"></i></span>
+                    </a>
+                    <div class="dropdown-content">
+                        <a href="gallery.html">Operated Cases</a>
+                        <a href="gallery.html#before-after">Before & After</a>
+                        <a href="gallery.html#certificates">Certificates</a>
+                    </div>
+                </li>
+                <li><a href="emergency.html">Emergency</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            
+            <!-- Right Side: Book Appointment Button (Desktop only) + Menu Toggle -->
+            <div class="header-right">
+                <div class="nav-cta">
+                    <!-- Book Appointment Button - Hidden on Mobile -->
+                    <a href="appointment.html" class="btn btn-primary appointment-btn">
+                        Book Appointment
+                    </a>
+                    <!-- Menu Toggle Button -->
+                    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- About Clinic Section -->
+    <section class="about-clinic-section" id="about-clinic">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>Our Dental Clinic</h2>
+                <p>Experience world-class dental care in a modern, comfortable, and patient-centered environment.</p>
+            </div>
+
+            <!-- Statistics Section -->
+            <div class="clinic-stats">
+                <div class="stat-card scale-in">
+                    <div class="counting-number" data-target="10" data-suffix="+">0</div>
+                    <div class="stat-text">Years of Experience</div>
+                </div>
+                <div class="stat-card scale-in">
+                    <div class="counting-number" data-target="000" data-suffix="+">0</div>
+                    <div class="stat-text">Happy Patients</div>
+                </div>
+                <div class="stat-card scale-in">
+                    <div class="counting-number" data-target="00" data-suffix="%">0</div>
+                    <div class="stat-text">Success Rate</div>
+                </div>
+                <div class="stat-card scale-in">
+                    <div class="counting-number" data-target="24" data-suffix="/7">0</div>
+                    <div class="stat-text">Emergency Support</div>
+                </div>
+            </div>
+
+            <!-- Clinic Features -->
+            <div class="clinic-features">
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-clinic-medical"></i>
+                    </div>
+                    <h3>State-of-the-Art Facility</h3>
+                    <p>Our clinic is equipped with the latest dental technology including digital X-rays, intraoral cameras, and advanced sterilization systems for safe and precise treatments.</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Expert Dental Team</h3>
+                    <p>Led by Dr. Priya Amle, our team of dental professionals is highly trained and experienced in all aspects of modern dentistry, ensuring you receive the best care possible.</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>Patient-Centered Care</h3>
+                    <p>We prioritize your comfort and satisfaction with personalized treatment plans, pain-free procedures, and a warm, welcoming environment for all our patients.</p>
+                </div>
+            </div>
+
+            <!-- Timeline Section -->
+            <div class="section-title fade-in" style="margin-top: 100px;">
+                <h2>Our Journey</h2>
+                <p>From our humble beginnings to becoming a trusted dental care provider</p>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content fade-in">
+                        <h4>2015 - Foundation</h4>
+                        <p>ANANDI Dental Clinic was established with a vision to provide quality dental care to the community.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content fade-in">
+                        <h4>2018 - Technology Upgrade</h4>
+                        <p>Invested in advanced dental technology including digital X-rays and CAD/CAM systems for better treatment outcomes.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content fade-in">
+                        <h4>2020 - Team Expansion</h4>
+                        <p>Expanded our dental team with specialist doctors and trained support staff to offer comprehensive dental services.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content fade-in">
+                        <h4>2023 - Modern Facility</h4>
+                        <p>Moved to our current state-of-the-art facility with advanced equipment and patient-friendly amenities.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content fade-in">
+                        <h4>2024 - Excellence Recognized</h4>
+                        <p>Achieved ISO certification and became a trusted name for dental excellence in the region.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Doctor Section -->
+    <section class="section about-doctor-section" id="about-doctor">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>About Dr. Priya Amle</h2>
+                <p>Meet our experienced and dedicated dental specialist</p>
+            </div>
+            <div class="about-doctor-content">
+                <div class="about-doctor-text fade-in">
+                    <h2>Dr. Priya Amle (B.D.S, MUHS)</h2>
+                    <p>With over 10 years of experience in dentistry, Dr. Priya Amle is dedicated to providing exceptional dental care with a focus on patient comfort and satisfaction. She specializes in cosmetic dentistry, dental implants, and full mouth rehabilitation.</p>
+                    <p>Dr. Priya believes in staying updated with the latest dental technologies and techniques to provide the best possible treatment to her patients. Her gentle approach and attention to detail ensure that every patient receives personalized care.</p>
+                    <div class="doctor-features">
+                        <div class="feature fade-in">
+                            <div class="feature-icon">
+                                <i class="fas fa-graduation-cap"></i>
+                            </div>
+                            <div class="feature-text">
+                                <h3>Education & Qualifications</h3>
+                                <p>Bachelor of Dental Surgery (B.D.S) from MUHS, with advanced training in cosmetic dentistry and dental implants.</p>
+                            </div>
+                        </div>
+                        <div class="feature fade-in">
+                            <div class="feature-icon">
+                                <i class="fas fa-award"></i>
+                            </div>
+                            <div class="feature-text">
+                                <h3>Experience</h3>
+                                <p>10+ years of clinical experience with thousands of satisfied patients and successful treatments.</p>
+                            </div>
+                        </div>
+                        <div class="feature fade-in">
+                            <div class="feature-icon">
+                                <i class="fas fa-hand-holding-heart"></i>
+                            </div>
+                            <div class="feature-text">
+                                <h3>Patient Care Philosophy</h3>
+                                <p>Believes in personalized treatment plans, clear communication, and compassionate care for every patient.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-doctor-image fade-in">
+                    <img src="assests/doctor.jpg" alt="Dr. Priya Amle">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>ANANDI Dental</h3>
+                    <p>Providing exceptional dental care with a focus on patient comfort and satisfaction since 2015.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.instagram.com/anandi_dental_clinic" target="_blank">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="home.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+                        <li><a href="services.html"><i class="fas fa-chevron-right"></i> Services</a></li>
+                        <li><a href="about.html"><i class="fas fa-chevron-right"></i> About </a></li>
+                        <li><a href="gallery.html"><i class="fas fa-chevron-right"></i> Gallery</a></li>
+                        <li><a href="emergency.html"><i class="fas fa-chevron-right"></i> Emergency Care</a></li>
+                        <li><a href="appointment.html"><i class="fas fa-chevron-right"></i> Book Appointment</a></li>
+                        <li><a href="contact.html"><i class="fas fa-chevron-right"></i> Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Our Services</h3>
+                    <ul class="footer-links">
+                        <li><a href="service.html"><i class="fas fa-chevron-right"></i> Root Canal Treatment</a></li>
+                        <li><a href="service.html"><i class="fas fa-chevron-right"></i> Cosmetic Dentistry</a></li>
+                        <li><a href="service.html"><i class="fas fa-chevron-right"></i> Dental Implants</a></li>
+                        <li><a href="service.html"><i class="fas fa-chevron-right"></i> Orthodontics</a></li>
+                        <li><a href="service.html"><i class="fas fa-chevron-right"></i> Pediatric Dentistry</a></li>
+                        <li><a href="service.html"><i class="fas fa-chevron-right"></i> Teeth Cleaning</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <ul class="footer-contact">
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Kai.Raosaheb Amle Complex, Ramgopal Nagar, Padegaon, Chhatrapati Shambhaji Nagar, Maharashtra 431001</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone"></i>
+                            <span>+91 8988887688</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <span>drpriyabansodeamle@gmail.com</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-clock"></i>
+                            <span>Mon-Fri: 10AM-8PM | Sat: 10AM-7PM</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 ANANDI Dental. All Rights Reserved. | Designed with <i class="fas fa-heart" style="color: #ff6b6b;"></i> for your smile</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ========== 1. MOBILE NAVIGATION & DROPDOWNS ==========
+        const navToggle = document.getElementById('navToggle');
+        const navMenu = document.getElementById('navMenu');
+        const mobileOverlay = document.getElementById('mobileOverlay');
+        const aboutDropdown = document.getElementById('aboutDropdown');
+        const mediaDropdown = document.getElementById('mediaDropdown');
+
+        function initNavigation() {
+            // Toggle mobile menu
+            navToggle.addEventListener('click', (e) => {
+                e.stopPropagation();
+                navMenu.classList.toggle('active');
+                mobileOverlay.classList.toggle('active');
+                navToggle.innerHTML = navMenu.classList.contains('active')
+                    ? '<i class="fas fa-times"></i>'
+                    : '<i class="fas fa-bars"></i>';
+                
+                // Disable body scroll when menu is open
+                if (navMenu.classList.contains('active')) {
+                    document.body.style.overflow = 'hidden';
+                } else {
+                    document.body.style.overflow = '';
+                }
+                
+                // Close dropdowns when menu closes
+                if (!navMenu.classList.contains('active')) {
+                    aboutDropdown.classList.remove('active');
+                    mediaDropdown.classList.remove('active');
+                }
+            });
+
+            // Close menu when clicking on overlay
+            mobileOverlay.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                mobileOverlay.classList.remove('active');
+                navToggle.innerHTML = '<i class="fas fa-bars"></i>';
+                document.body.style.overflow = '';
+                
+                // Close dropdowns
+                aboutDropdown.classList.remove('active');
+                mediaDropdown.classList.remove('active');
+            });
+
+            // Dropdown functionality - click on arrow or menu item
+            function setupDropdown(dropdown) {
+                const dropdownLink = dropdown.querySelector('a');
+                const dropdownArrow = dropdown.querySelector('.dropdown-arrow');
+                
+                // Click on arrow (desktop & mobile)
+                if (dropdownArrow) {
+                    dropdownArrow.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        
+                        if (window.innerWidth <= 992) {
+                            // On mobile, toggle this dropdown
+                            dropdown.classList.toggle('active');
+                            
+                            // Close other dropdown if open
+                            document.querySelectorAll('.dropdown').forEach(otherDropdown => {
+                                if (otherDropdown !== dropdown && otherDropdown.classList.contains('active')) {
+                                    otherDropdown.classList.remove('active');
+                                }
+                            });
+                        } else {
+                            // On desktop, only toggle on arrow click
+                            dropdown.classList.toggle('active');
+                            
+                            // Close other dropdown if open
+                            document.querySelectorAll('.dropdown').forEach(otherDropdown => {
+                                if (otherDropdown !== dropdown && otherDropdown.classList.contains('active')) {
+                                    otherDropdown.classList.remove('active');
+                                }
+                            });
+                        }
+                    });
+                }
+                
+                // Click on menu item link (for mobile)
+                dropdownLink.addEventListener('click', (e) => {
+                    if (window.innerWidth <= 992) {
+                        e.preventDefault();
+                        dropdown.classList.toggle('active');
+                        
+                        // Close other dropdown if open
+                        document.querySelectorAll('.dropdown').forEach(otherDropdown => {
+                            if (otherDropdown !== dropdown && otherDropdown.classList.contains('active')) {
+                                otherDropdown.classList.remove('active');
+                            }
+                        });
+                    }
+                });
+            }
+
+            // Setup dropdowns
+            setupDropdown(aboutDropdown);
+            setupDropdown(mediaDropdown);
+
+            // Close menu when clicking on a non-dropdown link
+            document.querySelectorAll('.nav-menu a:not(.dropdown > a)').forEach(link => {
+                link.addEventListener('click', () => {
+                    if (window.innerWidth <= 992) {
+                        navMenu.classList.remove('active');
+                        mobileOverlay.classList.remove('active');
+                        navToggle.innerHTML = '<i class="fas fa-bars"></i>';
+                        document.body.style.overflow = '';
+                    }
+                });
+            });
+
+            // Close dropdowns when clicking outside (desktop)
+            document.addEventListener('click', (e) => {
+                if (window.innerWidth > 992) {
+                    if (!e.target.closest('.dropdown')) {
+                        aboutDropdown.classList.remove('active');
+                        mediaDropdown.classList.remove('active');
+                    }
+                }
+            });
+
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#' || targetId === '#!') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        e.preventDefault();
+                        
+                        // Close mobile menu if open
+                        if (window.innerWidth <= 992 && navMenu.classList.contains('active')) {
+                            navMenu.classList.remove('active');
+                            mobileOverlay.classList.remove('active');
+                            navToggle.innerHTML = '<i class="fas fa-bars"></i>';
+                            document.body.style.overflow = '';
+                        }
+                        
+                        // Smooth scroll to target
+                        const headerHeight = document.querySelector('header').offsetHeight;
+                        window.scrollTo({
+                            top: targetElement.offsetTop - headerHeight - 10,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+
+            // Header background on scroll
+            window.addEventListener('scroll', function () {
+                const header = document.querySelector('header');
+                if (window.scrollY > 50) {
+                    header.style.backgroundColor = 'rgba(255, 255, 255, 0.98)';
+                    header.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.1)';
+                } else {
+                    header.style.backgroundColor = 'rgba(255, 255, 255, 0.98)';
+                    header.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.05)';
+                }
+            });
+
+            // Handle window resize
+            window.addEventListener('resize', function() {
+                if (window.innerWidth > 992) {
+                    // Reset mobile menu state
+                    navMenu.classList.remove('active');
+                    mobileOverlay.classList.remove('active');
+                    navToggle.innerHTML = '<i class="fas fa-bars"></i>';
+                    document.body.style.overflow = '';
+                    
+                    // Reset dropdowns
+                    aboutDropdown.classList.remove('active');
+                    mediaDropdown.classList.remove('active');
+                }
+            });
+        }
+
+        // ========== 2. DROPDOWN MENUS (Desktop hover) ==========
+        function initDropdowns() {
+            if (window.innerWidth > 992) {
+                const dropdowns = document.querySelectorAll('.dropdown');
+
+                dropdowns.forEach(dropdown => {
+                    dropdown.addEventListener('mouseenter', function () {
+                        this.classList.add('active');
+                    });
+
+                    dropdown.addEventListener('mouseleave', function () {
+                        this.classList.remove('active');
+                    });
+                });
+            }
+        }
+
+        // ========== 3. NUMBER COUNTING ANIMATION ==========
+        function animateNumberCounter(element) {
+            const target = parseInt(element.getAttribute('data-target'));
+            const suffix = element.getAttribute('data-suffix');
+            const duration = 2000;
+            const step = target / (duration / 16);
+            let current = 0;
+            
+            if (element.classList.contains('animated')) return;
+            element.classList.add('animated');
+            
+            const timer = setInterval(() => {
+                current += step;
+                if (current >= target) {
+                    current = target;
+                    clearInterval(timer);
+                }
+                
+                if (suffix === '/7') {
+                    element.textContent = '24/7';
+                } else {
+                    element.textContent = Math.floor(current) + suffix;
+                }
+            }, 16);
+        }
+
+        // ========== 4. SCROLL ANIMATIONS ==========
+        function initScrollAnimations() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        
+                        // Start number counting animation for stats section
+                        if (entry.target.classList.contains('stat-card')) {
+                            const countingNumber = entry.target.querySelector('.counting-number');
+                            if (countingNumber && !countingNumber.classList.contains('animated')) {
+                                animateNumberCounter(countingNumber);
+                            }
+                        }
+                        
+                        // Check if stats section is in view
+                        if (entry.target.classList.contains('clinic-stats')) {
+                            const countingNumbers = entry.target.querySelectorAll('.counting-number');
+                            countingNumbers.forEach(number => {
+                                if (!number.classList.contains('animated')) {
+                                    animateNumberCounter(number);
+                                }
+                            });
+                        }
+                    }
+                });
+            }, {
+                threshold: 0.3,
+                rootMargin: '0px 0px -50px 0px'
+            });
+
+            // Observe all animated elements
+            document.querySelectorAll('.fade-in, .scale-in, .stat-card, .clinic-stats').forEach(el => {
+                observer.observe(el);
+            });
+        }
+
+        // ========== 5. INITIALIZE EVERYTHING ==========
+        document.addEventListener('DOMContentLoaded', () => {
+            initNavigation();
+            initDropdowns();
+            initScrollAnimations();
+
+            // Set current year in footer
+            const currentYear = new Date().getFullYear();
+            const yearElement = document.querySelector('.footer-bottom p');
+            if (yearElement) {
+                yearElement.innerHTML = yearElement.innerHTML.replace('2025', currentYear);
+            }
+
+            // Reinitialize dropdowns on resize
+            window.addEventListener('resize', initDropdowns);
+            
+            // Handle escape key to close mobile menu
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && navMenu.classList.contains('active')) {
+                    navMenu.classList.remove('active');
+                    mobileOverlay.classList.remove('active');
+                    navToggle.innerHTML = '<i class="fas fa-bars"></i>';
+                    document.body.style.overflow = '';
+                }
+            });
+
+            // Initialize animations on page load for elements already in view
+            document.querySelectorAll('.fade-in, .scale-in').forEach(el => {
+                const rect = el.getBoundingClientRect();
+                const windowHeight = window.innerHeight || document.documentElement.clientHeight;
+                if (rect.top <= windowHeight * 0.8) {
+                    el.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,3961 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ANANDI Dental | Book Appointment</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    /* CSS Variables */
+    :root {
+    --primary: #00b4d8;
+    --primary-dark: #0096c7;
+    --secondary: #ff9e00;
+    --accent: #90e0ef;
+    --dark: #1d3557;
+    --light: #f8f9fa;
+    --gray: #6c757d;
+    --white: #ffffff;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    --emergency: #ff4757;
+    --booked: #ff6b6b;
+    --pending: #ffd166;
+    --available: #06d6a0;
+    --success: #28a745;
+    --warning: #ffc107;
+    --error: #dc3545;
+    }
+
+    /* Base Styles */
+    * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    }
+
+    html {
+    scroll-behavior: smooth;
+    }
+
+    body {
+    font-family: 'Montserrat', sans-serif;
+    line-height: 1.7;
+    color: var(--dark);
+    background-color: var(--light);
+    overflow-x: hidden;
+    padding-top: 80px;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+    line-height: 1.3;
+    }
+
+    a {
+    text-decoration: none;
+    color: inherit;
+    }
+
+    ul {
+    list-style: none;
+    }
+
+    img {
+    max-width: 100%;
+    height: auto;
+    }
+
+    .container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    }
+
+    .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 32px;
+    border-radius: 50px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    border: none;
+    text-align: center;
+    gap: 8px;
+    position: relative;
+    overflow: hidden;
+    white-space: nowrap;
+    }
+
+    .btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: 0.5s;
+    }
+
+    .btn:hover::before {
+    left: 100%;
+    }
+
+    .btn-primary {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: var(--white);
+    box-shadow: 0 4px 15px rgba(0, 180, 216, 0.3);
+    }
+
+    .btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 180, 216, 0.4);
+    }
+
+    .btn-secondary {
+    background: linear-gradient(135deg, var(--secondary), #ff8500);
+    color: var(--white);
+    box-shadow: 0 4px 15px rgba(255, 158, 0, 0.3);
+    }
+
+    .btn-secondary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(255, 158, 0, 0.4);
+    }
+
+    .btn-emergency {
+    background: linear-gradient(135deg, var(--emergency), #ff3838);
+    color: var(--white);
+    box-shadow: 0 4px 15px rgba(255, 71, 87, 0.3);
+    }
+
+    .btn-emergency:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(255, 71, 87, 0.4);
+    }
+
+    .section {
+    padding: 100px 0;
+    }
+
+    .section-title {
+    text-align: center;
+    margin-bottom: 60px;
+    }
+
+    .section-title h2 {
+    font-size: clamp(1.8rem, 5vw, 2.8rem);
+    color: var(--dark);
+    margin-bottom: 15px;
+    position: relative;
+    display: inline-block;
+    }
+
+    .section-title h2::after {
+    content: '';
+    position: absolute;
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(to right, var(--primary), var(--secondary));
+    bottom: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 2px;
+    }
+
+    .section-title p {
+    color: var(--gray);
+    max-width: 600px;
+    margin: 25px auto 0;
+    font-size: clamp(0.95rem, 2vw, 1.1rem);
+    line-height: 1.6;
+    }
+
+    /* ========== HEADER STYLES ========== */
+    header {
+    background-color: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    transition: var(--transition);
+    padding: 10px 0;
+    }
+
+    .header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0;
+    }
+
+    .header-left {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    }
+
+    .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    }
+
+    .logo-icon {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.5rem;
+    box-shadow: 0 4px 10px rgba(0, 180, 216, 0.3);
+    }
+
+    .logo-text {
+    display: flex;
+    flex-direction: column;
+    }
+
+    .logo-text h1 {
+    font-size: 1.8rem;
+    color: var(--dark);
+    line-height: 1;
+    }
+
+    .logo-text span {
+    font-size: 0.9rem;
+    color: var(--primary);
+    font-weight: 500;
+    letter-spacing: 1px;
+    }
+
+    .nav-menu {
+    display: flex;
+    gap: 32px;
+    align-items: center;
+    margin: 0 auto;
+    padding: 0;
+    }
+
+    .nav-menu li {
+    position: relative;
+    }
+
+    .nav-menu a {
+    font-weight: 600;
+    transition: var(--transition);
+    position: relative;
+    padding: 8px 0;
+    font-size: 0.95rem;
+    color: var(--dark);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    }
+
+    .nav-menu a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 3px;
+    background: linear-gradient(to right, var(--primary), var(--secondary));
+    bottom: 0;
+    left: 0;
+    border-radius: 3px;
+    transition: var(--transition);
+    }
+
+    .nav-menu a:hover {
+    color: var(--primary);
+    }
+
+    .nav-menu a:hover::after {
+    width: 100%;
+    }
+
+    .header-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-left: auto;
+    }
+
+    .nav-cta {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    }
+
+    .phone-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    color: var(--primary);
+    transition: var(--transition);
+    }
+
+    .phone-link:hover {
+    color: var(--primary-dark);
+    }
+
+    .nav-toggle {
+    display: none;
+    font-size: 1.8rem;
+    cursor: pointer;
+    color: var(--dark);
+    background: none;
+    border: none;
+    padding: 5px;
+    z-index: 1001;
+    }
+
+    .appointment-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    }
+
+    /* ========== DROPDOWN MENU ========== */
+    .dropdown {
+    position: relative;
+    }
+
+    .dropdown-content {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: var(--white);
+    min-width: 200px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+    padding: 10px 0;
+    z-index: 1000;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    animation: fadeInDown 0.3s ease forwards;
+    }
+
+    @keyframes fadeInDown {
+    from {
+    opacity: 0;
+    transform: translateY(-10px);
+    }
+    to {
+    opacity: 1;
+    transform: translateY(0);
+    }
+    }
+
+    .dropdown-content a {
+    display: block;
+    padding: 12px 20px;
+    color: var(--dark);
+    transition: var(--transition);
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateX(-10px);
+    animation: slideInLeft 0.4s ease forwards;
+    }
+
+    .dropdown-content a:nth-child(1) { animation-delay: 0.1s; }
+    .dropdown-content a:nth-child(2) { animation-delay: 0.2s; }
+    .dropdown-content a:nth-child(3) { animation-delay: 0.3s; }
+    .dropdown-content a:nth-child(4) { animation-delay: 0.4s; }
+
+    @keyframes slideInLeft {
+    from {
+    opacity: 0;
+    transform: translateX(-10px);
+    }
+    to {
+    opacity: 1;
+    transform: translateX(0);
+    }
+    }
+
+    .dropdown-content a:hover {
+    background-color: rgba(0, 180, 216, 0.1);
+    color: var(--primary);
+    padding-left: 25px;
+    transform: translateX(5px);
+    }
+
+    @media (min-width: 993px) {
+    .dropdown:hover .dropdown-content {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+    }
+
+    .dropdown:hover .dropdown-arrow {
+    transform: rotate(180deg);
+    }
+    }
+
+    .dropdown.active .dropdown-content {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+    }
+
+    .dropdown-arrow {
+    transition: var(--transition);
+    font-size: 0.8rem;
+    margin-left: 5px;
+    }
+
+    .dropdown.active .dropdown-arrow {
+    transform: rotate(180deg);
+    }
+
+    .mobile-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+    }
+
+    .mobile-overlay.active {
+    display: block;
+    }
+
+    /* ========== NOTIFICATION SYSTEM ========== */
+    .notification-container {
+    position: fixed;
+    top: 100px;
+    right: 20px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 350px;
+    }
+
+    .notification {
+    background: white;
+    border-radius: 10px;
+    padding: 15px 20px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    transform: translateX(400px);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border-left: 5px solid var(--primary);
+    max-width: 350px;
+    }
+
+    .notification.show {
+    transform: translateX(0);
+    }
+
+    .notification.hide {
+    transform: translateX(400px);
+    }
+
+    .notification-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+    }
+
+    .notification-success {
+    border-left-color: var(--success);
+    }
+
+    .notification-success .notification-icon {
+    background: rgba(40, 167, 69, 0.1);
+    color: var(--success);
+    }
+
+    .notification-warning {
+    border-left-color: var(--warning);
+    }
+
+    .notification-warning .notification-icon {
+    background: rgba(255, 193, 7, 0.1);
+    color: var(--warning);
+    }
+
+    .notification-error {
+    border-left-color: var(--error);
+    }
+
+    .notification-error .notification-icon {
+    background: rgba(220, 53, 69, 0.1);
+    color: var(--error);
+    }
+
+    .notification-info {
+    border-left-color: var(--primary);
+    }
+
+    .notification-info .notification-icon {
+    background: rgba(0, 180, 216, 0.1);
+    color: var(--primary);
+    }
+
+    .notification-content {
+    flex: 1;
+    }
+
+    .notification-content h4 {
+    font-size: 1rem;
+    margin-bottom: 5px;
+    color: var(--dark);
+    }
+
+    .notification-content p {
+    font-size: 0.9rem;
+    color: var(--gray);
+    line-height: 1.4;
+    }
+
+    .notification-close {
+    background: none;
+    border: none;
+    color: var(--gray);
+    cursor: pointer;
+    font-size: 1rem;
+    padding: 5px;
+    margin-left: 10px;
+    transition: var(--transition);
+    }
+
+    .notification-close:hover {
+    color: var(--dark);
+    }
+
+    /* ========== APPOINTMENT SECTION STYLES ========== */
+    .appointment-section {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 120px 0 100px;
+    background: linear-gradient(135deg, rgba(0, 180, 216, 0.05) 0%, rgba(255, 158, 0, 0.05) 100%);
+    position: relative;
+    overflow: hidden;
+    margin-top: 0;
+    }
+
+    .appointment-section::before {
+    content: '';
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+    top: -200px;
+    right: -200px;
+    opacity: 0.3;
+    z-index: -1;
+    }
+
+    .appointment-section::after {
+    content: '';
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--secondary) 0%, transparent 70%);
+    bottom: -150px;
+    left: -150px;
+    opacity: 0.2;
+    z-index: -1;
+    }
+
+    .appointment-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+    position: relative;
+    z-index: 1;
+    }
+
+    .appointment-form {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 50px;
+    box-shadow: var(--shadow);
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+    }
+
+    .appointment-form:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    }
+
+    .form-title {
+    font-size: 2rem;
+    color: var(--dark);
+    margin-bottom: 30px;
+    position: relative;
+    padding-bottom: 15px;
+    text-align: left;
+    }
+
+    .form-title::after {
+    content: '';
+    position: absolute;
+    width: 60px;
+    height: 4px;
+    background: linear-gradient(to right, var(--primary), var(--secondary));
+    bottom: 0;
+    left: 0;
+    border-radius: 2px;
+    }
+
+    /* Date Picker Styles */
+    .date-picker-container {
+    position: relative;
+    }
+
+    .calendar-toggle {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: white;
+    border: none;
+    padding: 16px 20px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 10px;
+    width: 100%;
+    font-size: 1rem;
+    box-shadow: 0 4px 15px rgba(0, 180, 216, 0.3);
+    }
+
+    .calendar-toggle:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 180, 216, 0.4);
+    }
+
+    .calendar-container {
+    display: none;
+    margin-top: 20px;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+    padding: 25px;
+    border: 1px solid #eaeaea;
+    position: absolute;
+    width: 100%;
+    z-index: 100;
+    animation: slideDown 0.3s ease;
+    }
+
+    @keyframes slideDown {
+    from {
+    opacity: 0;
+    transform: translateY(-10px);
+    }
+
+    to {
+    opacity: 1;
+    transform: translateY(0);
+    }
+    }
+
+    .calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    }
+
+    .calendar-header h3 {
+    font-size: 1.3rem;
+    color: var(--dark);
+    }
+
+    .calendar-nav {
+    display: flex;
+    gap: 10px;
+    }
+
+    .calendar-nav button {
+    background: rgba(0, 180, 216, 0.1);
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: var(--primary);
+    font-weight: bold;
+    transition: all 0.3s;
+    }
+
+    .calendar-nav button:hover {
+    background: var(--primary);
+    color: white;
+    transform: scale(1.1);
+    }
+
+    .calendar-weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: var(--gray);
+    font-size: 0.9rem;
+    }
+
+    .calendar-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+    }
+
+    .calendar-day {
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-weight: 500;
+    font-size: 0.95rem;
+    position: relative;
+    }
+
+    .calendar-day:hover:not(.disabled):not(.selected) {
+    background: rgba(0, 180, 216, 0.1);
+    transform: translateY(-2px);
+    }
+
+    .calendar-day.disabled {
+    color: #ddd;
+    cursor: not-allowed;
+    background: #f8f9fa;
+    }
+
+    .calendar-day.past {
+    color: #bbb;
+    cursor: not-allowed;
+    background: #f5f5f5;
+    opacity: 0.5;
+    text-decoration: line-through;
+    }
+
+    .calendar-day.past:hover {
+    background: #f5f5f5;
+    transform: none;
+    }
+
+    .calendar-day.today {
+    background: rgba(0, 180, 216, 0.1);
+    color: var(--primary);
+    font-weight: 700;
+    border: 2px solid var(--primary);
+    }
+
+    .calendar-day.selected {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: white;
+    font-weight: 700;
+    transform: scale(1.05);
+    box-shadow: 0 4px 10px rgba(0, 180, 216, 0.3);
+    }
+
+    .calendar-day.weekend {
+    color: #ff6b6b;
+    }
+
+    .selected-date-display {
+    background: rgba(0, 180, 216, 0.1);
+    padding: 15px;
+    border-radius: 12px;
+    margin-top: 20px;
+    text-align: center;
+    font-weight: 600;
+    color: var(--primary);
+    }
+
+    /* Time Slots */
+    .time-slots-container {
+    margin-top: 15px;
+    }
+
+    .time-slots-title {
+    font-weight: 600;
+    margin-bottom: 15px;
+    color: var(--dark);
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    }
+
+    .time-slots-toggle-btn {
+    display: none;
+    background: linear-gradient(135deg, var(--secondary), #ff8500);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: var(--transition);
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 0.95rem;
+    box-shadow: 0 4px 10px rgba(255, 158, 0, 0.2);
+    margin-bottom: 15px;
+    width: 100%;
+    }
+
+    .time-slots-toggle-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(255, 158, 0, 0.3);
+    }
+
+    .time-slots-toggle-btn i {
+    transition: var(--transition);
+    }
+
+    .time-slots-toggle-btn.active i {
+    transform: rotate(180deg);
+    }
+
+    .time-slots {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px; /* FIXED: Increased gap from 10px to 15px */
+    }
+
+    /* Time slot status styles */
+    .time-slot {
+    padding: 12px 8px;
+    border: 2px solid rgba(0, 180, 216, 0.2);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-weight: 500;
+    text-align: center;
+    font-size: 0.9rem;
+    position: relative;
+    }
+
+    .time-slot.available {
+    background: rgba(6, 214, 160, 0.1);
+    border-color: var(--available);
+    }
+
+    .time-slot.available:hover:not(.disabled) {
+    background: rgba(6, 214, 160, 0.2);
+    border-color: var(--available);
+    transform: translateY(-2px);
+    }
+
+    .time-slot.booked {
+    background: rgba(255, 107, 107, 0.1);
+    border-color: var(--booked);
+    color: var(--booked);
+    cursor: not-allowed;
+    }
+
+    .time-slot.pending {
+    background: rgba(255, 209, 102, 0.1);
+    border-color: var(--pending);
+    color: var(--pending);
+    cursor: not-allowed;
+    }
+
+    .time-slot.selected {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: white;
+    border-color: var(--primary);
+    transform: scale(1.05);
+    box-shadow: 0 4px 10px rgba(0, 180, 216, 0.3);
+    }
+
+    .time-slot.disabled {
+    background: #f8f9fa;
+    color: #ddd;
+    border-color: #eaeaea;
+    cursor: not-allowed;
+    opacity: 0.6;
+    }
+
+    .time-slot.disabled:hover {
+    transform: none;
+    background: #f8f9fa;
+    border-color: #eaeaea;
+    }
+
+    /* Slot status indicator */
+    .slot-status {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    margin-top: 10px;
+    font-size: 0.8rem;
+    }
+
+    .status-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+    }
+
+    .status-available {
+    background-color: var(--available);
+    }
+
+    .status-booked {
+    background-color: var(--booked);
+    }
+
+    .status-pending {
+    background-color: var(--pending);
+    }
+
+    /* Form Styles */
+    .form-group {
+    margin-bottom: 25px;
+    position: relative;
+    }
+
+    .form-group label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: 600;
+    color: var(--dark);
+    text-align: left;
+    }
+
+    .form-control {
+    width: 100%;
+    padding: 15px 20px;
+    border: 2px solid #eaeaea;
+    border-radius: 12px;
+    font-size: 1rem;
+    transition: var(--transition);
+    font-family: 'Montserrat', sans-serif;
+    text-align: left;
+    }
+
+    .form-control:focus {
+    border-color: var(--primary);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 180, 216, 0.2);
+    }
+
+    .form-control.error {
+    border-color: var(--error);
+    background-color: rgba(220, 53, 69, 0.05);
+    }
+
+    .form-control.success {
+    border-color: var(--success);
+    background-color: rgba(40, 167, 69, 0.05);
+    }
+
+    textarea.form-control {
+    min-height: 150px;
+    resize: vertical;
+    }
+
+    /* Error Message */
+    .error-message {
+    color: var(--error);
+    font-size: 0.85rem;
+    margin-top: 5px;
+    display: none;
+    text-align: left;
+    }
+
+    .error-message.show {
+    display: block;
+    }
+
+    /* Submit Button */
+    .btn-submit {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: white;
+    border: none;
+    padding: 18px 30px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: var(--transition);
+    width: 100%;
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    box-shadow: 0 4px 15px rgba(0, 180, 216, 0.3);
+    position: relative;
+    overflow: hidden;
+    }
+
+    .btn-submit::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: 0.5s;
+    }
+
+    .btn-submit:hover::before {
+    left: 100%;
+    }
+
+    .btn-submit:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 180, 216, 0.4);
+    }
+
+    .btn-submit:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none !important;
+    box-shadow: none !important;
+    }
+
+    .btn-submit:disabled::before {
+    display: none;
+    }
+
+    /* Success Message */
+    .success-message {
+    display: none;
+    background: linear-gradient(135deg, #28a745, #20c997);
+    color: white;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    margin-top: 25px;
+    font-weight: 600;
+    animation: successPop 0.5s ease;
+    }
+
+    @keyframes successPop {
+    0% {
+    opacity: 0;
+    transform: scale(0.8);
+    }
+
+    100% {
+    opacity: 1;
+    transform: scale(1);
+    }
+    }
+
+    /* Appointment Info */
+    .appointment-info {
+    padding: 20px;
+    }
+
+    .info-title {
+    font-size: 2rem;
+    color: var(--dark);
+    margin-bottom: 30px;
+    position: relative;
+    padding-bottom: 15px;
+    text-align: left;
+    }
+
+    .info-title::after {
+    content: '';
+    position: absolute;
+    width: 60px;
+    height: 4px;
+    background: linear-gradient(to right, var(--secondary), var(--primary));
+    bottom: 0;
+    left: 0;
+    border-radius: 2px;
+    }
+
+    .info-item {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 35px;
+    gap: 20px;
+    padding: 20px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+    }
+
+    .info-item:hover {
+    transform: translateX(10px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .info-icon {
+    width: 70px;
+    height: 70px;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 1.8rem;
+    color: white;
+    box-shadow: 0 4px 15px rgba(0, 180, 216, 0.3);
+    }
+
+    .info-text h4 {
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+    color: var(--dark);
+    text-align: left;
+    }
+
+    .info-text p {
+    color: var(--gray);
+    line-height: 1.6;
+    text-align: left;
+    }
+
+    .clinic-hours {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: white;
+    padding: 30px;
+    border-radius: 15px;
+    margin-top: 40px;
+    box-shadow: 0 10px 30px rgba(0, 180, 216, 0.3);
+    }
+
+    .clinic-hours h4 {
+    font-size: 1.4rem;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: center;
+    }
+
+    .hours-list li {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .hours-list li:last-child {
+    border-bottom: none;
+    }
+
+    /* Emergency Contact Banner */
+    .emergency-banner {
+    background: linear-gradient(135deg, #ff6b6b, #ff9e00);
+    color: white;
+    padding: 25px;
+    border-radius: 15px;
+    margin-top: 50px;
+    text-align: center;
+    }
+
+    .emergency-banner h3 {
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    }
+
+    .emergency-banner p {
+    margin-bottom: 15px;
+    opacity: 0.9;
+    }
+
+    /* OTP Verification Styles */
+    .otp-container {
+    display: none;
+    margin-top: 15px;
+    animation: fadeIn 0.3s ease;
+    }
+
+    .otp-input-group {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+    justify-content: center;
+    }
+
+    .otp-input {
+    width: 45px;
+    height: 45px;
+    text-align: center;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    transition: var(--transition);
+    }
+
+    .otp-input:focus {
+    border-color: var(--primary);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 180, 216, 0.2);
+    }
+
+    .otp-input.filled {
+    border-color: var(--primary);
+    background-color: rgba(0, 180, 216, 0.1);
+    }
+
+    .otp-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+    justify-content: center;
+    }
+
+    .btn-otp-send {
+    background: linear-gradient(135deg, var(--secondary), #ff8500);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    white-space: nowrap;
+    }
+
+    .btn-otp-send:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(255, 158, 0, 0.3);
+    }
+
+    .btn-otp-send:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    }
+
+    .btn-otp-verify {
+    background: linear-gradient(135deg, #28a745, #20c997);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    }
+
+    .btn-otp-verify:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(40, 167, 69, 0.3);
+    }
+
+    .btn-otp-verify:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    }
+
+    .otp-timer {
+    font-size: 0.9rem;
+    color: var(--gray);
+    margin-top: 10px;
+    text-align: center;
+    font-weight: 600;
+    }
+
+    .otp-timer.warning {
+    color: #ff6b6b;
+    }
+
+    .otp-success {
+    color: #28a745;
+    font-weight: 600;
+    margin-top: 10px;
+    display: none;
+    text-align: center;
+    }
+
+    .otp-error {
+    color: #dc3545;
+    font-weight: 600;
+    margin-top: 10px;
+    display: none;
+    text-align: center;
+    }
+
+    .phone-verified {
+    border-color: #28a745 !important;
+    background-color: rgba(40, 167, 69, 0.1) !important;
+    }
+
+    @keyframes fadeIn {
+    from {
+    opacity: 0;
+    transform: translateY(-10px);
+    }
+
+    to {
+    opacity: 1;
+    transform: translateY(0);
+    }
+    }
+
+    .phone-input-container {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+    }
+
+    .phone-input-container .form-control {
+    flex: 1;
+    }
+
+    /* Booking Status Banner */
+    .booking-status-banner {
+    background: linear-gradient(135deg, #ff9e00, #ff8500);
+    color: white;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    text-align: center;
+    font-weight: 600;
+    display: none;
+    animation: fadeIn 0.3s ease;
+    }
+
+    .booking-status-banner i {
+    margin-right: 10px;
+    font-size: 1.2rem;
+    }
+
+    /* Footer Styles */
+    footer {
+    background: linear-gradient(135deg, var(--dark) 0%, #14213d 100%);
+    color: var(--white);
+    padding: 60px 0 20px;
+    position: relative;
+    overflow: hidden;
+    }
+
+    footer::before {
+    content: '';
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--primary) 0%, transparent 70%);
+    top: -100px;
+    right: -100px;
+    opacity: 0.1;
+    }
+
+    .footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+    margin-bottom: 50px;
+    }
+
+    .footer-column h3 {
+    font-size: 1.4rem;
+    margin-bottom: 25px;
+    position: relative;
+    padding-bottom: 12px;
+    }
+
+    .footer-column h3::after {
+    content: '';
+    position: absolute;
+    width: 50px;
+    height: 3px;
+    background: linear-gradient(to right, var(--primary), var(--secondary));
+    bottom: 0;
+    left: 0;
+    border-radius: 3px;
+    }
+
+    .footer-links li {
+    margin-bottom: 12px;
+    }
+
+    .footer-links a {
+    transition: var(--transition);
+    color: #b0b7c3;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    }
+
+    .footer-links a:hover {
+    color: var(--white);
+    padding-left: 5px;
+    }
+
+    .footer-links a i {
+    font-size: 0.8rem;
+    color: var(--primary);
+    }
+
+    .footer-contact li {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 18px;
+    color: #b0b7c3;
+    }
+
+    .footer-contact i {
+    margin-right: 12px;
+    color: var(--primary);
+    font-size: 1.1rem;
+    margin-top: 4px;
+    }
+
+    .social-links {
+    display: flex;
+    gap: 15px;
+    margin-top: 25px;
+    }
+
+    .social-links a {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+    font-size: 1.2rem;
+    }
+
+    .social-links a:hover {
+    background: var(--primary);
+    transform: translateY(-3px);
+    }
+
+    .footer-bottom {
+    text-align: center;
+    padding-top: 30px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    color: #b0b7c3;
+    font-size: 0.95rem;
+    }
+
+    /* ========== RESPONSIVE STYLES ========== */
+    @media (max-width: 1200px) {
+    .container {
+    width: 95%;
+    }
+
+    .nav-menu {
+    gap: 25px;
+    }
+
+    .appointment-container {
+    gap: 40px;
+    }
+    }
+
+    @media (max-width: 992px) {
+    body {
+    padding-top: 70px;
+    }
+
+    header {
+    padding: 5px 0;
+    }
+
+    .nav-toggle {
+    display: block;
+    }
+
+    .nav-menu {
+    position: fixed;
+    top: 0;
+    left: -100%;
+    background-color: var(--white);
+    width: 280px;
+    height: 100vh;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 80px 30px 30px;
+    transition: var(--transition);
+    box-shadow: 5px 0 15px rgba(0, 0, 0, 0.1);
+    gap: 0;
+    overflow-y: auto;
+    z-index: 1000;
+    transform: none;
+    left: -100%;
+    margin: 0;
+    }
+
+    .nav-menu.active {
+    left: 0;
+    }
+
+    .nav-menu li {
+    width: 100%;
+    margin-bottom: 10px;
+    }
+
+    .nav-menu a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+    font-size: 1.1rem;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    width: 100%;
+    text-align: left;
+    }
+
+    .nav-menu a::after {
+    display: none;
+    }
+
+    .appointment-btn {
+    display: none !important;
+    }
+
+    .header-left {
+    gap: 15px;
+    }
+
+    .phone-link {
+    display: none;
+    }
+
+    .dropdown-content {
+    position: static;
+    display: none;
+    box-shadow: none;
+    background: rgba(0, 180, 216, 0.05);
+    border-radius: 10px;
+    margin-top: 10px;
+    padding: 15px;
+    width: 100%;
+    opacity: 1;
+    transform: none;
+    transition: none;
+    }
+
+    .dropdown.active .dropdown-content {
+    display: block;
+    }
+
+    .dropdown-content a {
+    padding: 10px 15px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.03);
+    font-size: 0.95rem;
+    }
+
+    .dropdown-content a:last-child {
+    border-bottom: none;
+    }
+
+    .dropdown-content a:hover {
+    background: rgba(0, 180, 216, 0.1);
+    }
+
+    .dropdown-arrow {
+    transition: var(--transition);
+    }
+
+    .dropdown.active .dropdown-arrow {
+    transform: rotate(180deg);
+    }
+
+    .appointment-section {
+    padding: 140px 0 80px;
+    }
+
+    .section-title h2 {
+    font-size: 2.2rem;
+    }
+
+    .logo-text h1 {
+    font-size: 1.6rem;
+    }
+
+    .logo-icon {
+    width: 45px;
+    height: 45px;
+    font-size: 1.3rem;
+    }
+
+    .btn {
+    padding: 12px 25px;
+    font-size: 0.95rem;
+    }
+
+    .appointment-container {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    margin: 0 auto;
+    max-width: 100%;
+    }
+
+    .appointment-form {
+    margin: 0 auto;
+    width: 100%;
+    max-width: 600px;
+    }
+
+    .appointment-info {
+    margin: 0 auto;
+    width: 100%;
+    max-width: 600px;
+    }
+
+    .time-slots-toggle-btn {
+    display: flex;
+    }
+
+    .time-slots {
+    display: none;
+    grid-template-columns: repeat(3, 1fr);
+    margin-top: 15px;
+    animation: fadeIn 0.3s ease;
+    }
+
+    .time-slots.active {
+    display: grid;
+    }
+    }
+
+    @media (max-width: 768px) {
+    body {
+    padding-top: 65px;
+    }
+
+    .section {
+    padding: 80px 0;
+    }
+
+    .appointment-section {
+    padding: 120px 0 80px;
+    }
+
+    .section-title h2 {
+    font-size: 2rem;
+    text-align: center;
+    }
+
+    .appointment-form {
+    padding: 30px 20px;
+    margin: 0 auto;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    }
+
+    .form-title {
+    font-size: 1.8rem;
+    text-align: center;
+    }
+
+    .form-title::after {
+    left: 50%;
+    transform: translateX(-50%);
+    }
+
+    .form-group label {
+    text-align: left;
+    }
+
+    .time-slots {
+    grid-template-columns: repeat(2, 1fr);
+    }
+
+    .info-title {
+    font-size: 1.8rem;
+    text-align: center;
+    }
+
+    .info-title::after {
+    left: 50%;
+    transform: translateX(-50%);
+    }
+
+    .info-item {
+    flex-direction: column;
+    text-align: center;
+    gap: 15px;
+    }
+
+    .info-icon {
+    margin: 0 auto;
+    }
+
+    .info-text h4,
+    .info-text p {
+    text-align: center;
+    }
+
+    .otp-input-group {
+    gap: 8px;
+    }
+
+    .otp-input {
+    width: 40px;
+    height: 40px;
+    }
+
+    .nav-menu {
+    width: 250px;
+    }
+
+    .logo-text h1 {
+    font-size: 1.5rem;
+    }
+
+    .logo-text span {
+    font-size: 0.8rem;
+    }
+
+    .emergency-banner {
+    padding: 20px;
+    margin-top: 40px;
+    }
+
+    .header-left {
+    gap: 10px;
+    }
+
+    .appointment-container {
+    gap: 30px;
+    }
+
+    .container {
+    width: 95%;
+    padding: 0 15px;
+    }
+
+    .appointment-info {
+    padding: 20px;
+    margin: 0 auto;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    }
+    }
+
+    @media (max-width: 576px) {
+    body {
+    padding-top: 60px;
+    }
+
+    .section {
+    padding: 60px 0;
+    }
+
+    .appointment-section {
+    padding: 100px 0 60px;
+    }
+
+    .section-title {
+    margin-bottom: 40px;
+    }
+
+    .section-title h2 {
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+    }
+
+    .section-title p {
+    font-size: 0.95rem;
+    margin-top: 15px;
+    text-align: center;
+    }
+
+    .appointment-form {
+    padding: 25px 20px;
+    width: 100%;
+    margin: 0 auto;
+    box-sizing: border-box;
+    }
+
+    .appointment-info {
+    padding: 20px;
+    width: 100%;
+    margin: 0 auto;
+    box-sizing: border-box;
+    }
+
+    .form-title {
+    font-size: 1.6rem;
+    text-align: center;
+    }
+
+    .info-title {
+    font-size: 1.6rem;
+    text-align: center;
+    }
+
+    .time-slots {
+    grid-template-columns: 1fr;
+    }
+
+    .calendar-toggle {
+    padding: 14px 16px;
+    font-size: 0.9rem;
+    }
+
+    .phone-input-container {
+    flex-direction: column;
+    }
+
+    .btn-otp-send,
+    .btn-otp-verify {
+    width: 100%;
+    }
+
+    .otp-input-group {
+    justify-content: center;
+    }
+
+    .otp-input {
+    width: 35px;
+    height: 35px;
+    font-size: 1rem;
+    }
+
+    .emergency-banner .btn {
+    font-size: 1rem;
+    padding: 12px 20px;
+    width: 100%;
+    }
+
+    .form-control {
+    padding: 12px 15px;
+    font-size: 0.95rem;
+    text-align: left;
+    }
+
+    .footer-content {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    text-align: center;
+    }
+
+    .footer-column h3::after {
+    left: 50%;
+    transform: translateX(-50%);
+    }
+
+    .footer-links a {
+    justify-content: center;
+    }
+
+    .footer-contact li {
+    justify-content: center;
+    text-align: center;
+    }
+
+    .footer-contact i {
+    margin-right: 0;
+    margin-bottom: 8px;
+    display: block;
+    }
+
+    .social-links {
+    justify-content: center;
+    }
+
+    .nav-menu {
+    width: 220px;
+    padding: 70px 20px 20px;
+    }
+
+    .nav-menu a {
+    font-size: 1rem;
+    text-align: left;
+    }
+
+    .header-container {
+    padding: 0 10px;
+    }
+
+    .logo {
+    gap: 8px;
+    }
+
+    .logo-icon {
+    width: 40px;
+    height: 40px;
+    font-size: 1.2rem;
+    }
+
+    .logo-text h1 {
+    font-size: 1.4rem;
+    }
+
+    .btn-primary {
+    font-size: 0.9rem;
+    padding: 10px 20px;
+    }
+
+    .container {
+    width: 95%;
+    padding: 0 15px;
+    }
+    }
+
+    @media (max-width: 400px) {
+    body {
+    padding-top: 55px;
+    }
+
+    .section-title h2 {
+    font-size: 1.6rem;
+    }
+
+    .appointment-form {
+    padding: 20px 15px;
+    width: 100%;
+    margin: 0;
+    }
+
+    .btn-submit {
+    padding: 14px 20px;
+    font-size: 0.95rem;
+    }
+
+    .emergency-banner {
+    padding: 15px;
+    margin-top: 30px;
+    }
+
+    .logo-text h1 {
+    font-size: 1.3rem;
+    }
+
+    .logo-icon {
+    width: 35px;
+    height: 35px;
+    font-size: 1.1rem;
+    }
+
+    .nav-toggle {
+    font-size: 1.6rem;
+    }
+
+    .container {
+    width: 100%;
+    padding: 0 15px;
+    }
+
+    .btn {
+    padding: 10px 20px;
+    font-size: 0.9rem;
+    }
+
+    .header-left {
+    gap: 8px;
+    }
+
+    .form-group label {
+    text-align: left;
+    font-size: 0.95rem;
+    }
+
+    .slot-status {
+    flex-direction: column;
+    gap: 8px;
+    }
+
+    .appointment-info {
+    padding: 15px;
+    width: 100%;
+    margin: 0;
+    }
+    }
+
+    @media (max-width: 350px) {
+    .container {
+    padding: 0 10px;
+    }
+
+    .appointment-form,
+    .appointment-info {
+    padding: 15px 10px;
+    }
+    }
+    </style>
+</head>
+
+<body>
+    <!-- Notification Container -->
+    <div class="notification-container" id="notificationContainer"></div>
+
+    <!-- Mobile Overlay -->
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <!-- Left Side: Logo -->
+            <div class="header-left">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-tooth"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>ANANDI</h1>
+                        <span>DENTAL CLINIC</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation Menu -->
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="home.html">Home</a></li>
+                <li><a href="service.html">Services</a></li>
+                <li class="dropdown" id="aboutDropdown">
+                    <a href="about.html">
+                        About
+                        <span class="dropdown-arrow"><i class="fas fa-chevron-down"></i></span>
+                    </a>
+                    <div class="dropdown-content">
+                        <a href="about.html#about-clinic">About Clinic</a>
+                        <a href="about.html#about-doctor">About Doctor</a>
+                    </div>
+                </li>
+                <li class="dropdown" id="mediaDropdown">
+                    <a href="gallery.html">
+                        Media
+                        <span class="dropdown-arrow"><i class="fas fa-chevron-down"></i></span>
+                    </a>
+                    <div class="dropdown-content">
+                        <a href="gallery.html#operated-cases">Operated Cases</a>
+                        <a href="gallery.html#before-after">Before & After</a>
+                        <a href="gallery.html#certificates">Certificates</a>
+                    </div>
+                </li>
+                <li><a href="emergency.html">Emergency</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+
+            <!-- Right Side -->
+            <div class="header-right">
+                <div class="nav-cta">
+                    <a href="appointment.html" class="btn btn-primary appointment-btn">
+                        Book Appointment
+                    </a>
+                    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <form id="appointmentForm">
+
+        <!-- Appointment Booking Section -->
+        <section class="appointment-section" id="appointment-booking">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Book Your Appointment</h2>
+                    <p>Schedule your visit with Dr. Priya Amle and experience world-class dental care at ANANDI Dental
+                        Clinic.</p>
+                </div>
+
+                <div class="appointment-container">
+                    <!-- Appointment Form -->
+                    <div class="appointment-form">
+                        <h2 class="form-title">Schedule Your Visit</h2>
+
+                        <div class="booking-status-banner" id="bookingStatusBanner">
+                            <i class="fas fa-clock"></i>
+                            <span id="bookingStatusText">A slot is being booked. Please wait...</span>
+                        </div>
+
+                        <form id="appointmentBookingForm">
+                            <div class="form-group">
+                                <label for="fullName">Full Name *</label>
+                                <input type="text" id="fullName" class="form-control"
+                                    placeholder="Enter your full name (letters only)" required>
+                                <div class="error-message" id="nameError">Name should contain only letters and spaces
+                                </div>
+                            </div>
+
+                            <!-- Phone Number with OTP Verification -->
+                            <div class="form-group">
+                                <label for="phone">Phone Number *</label>
+                                <div class="phone-input-container">
+                                    <input type="tel" id="phone" class="form-control"
+                                        placeholder="Enter your 10-digit phone number" required maxlength="10"
+                                        pattern="[0-9]{10}">
+                                    <button type="button" id="sendOtpBtn" class="btn-otp-send">
+                                        <i class="fas fa-sms"></i> Send OTP
+                                    </button>
+                                </div>
+                                <div class="error-message" id="phoneError">Please enter a valid 10-digit phone number
+                                </div>
+
+                                <!-- OTP Verification Container -->
+                                <div id="otpContainer" class="otp-container">
+                                    <div class="otp-input-group">
+                                        <input type="text" maxlength="1" class="otp-input" data-index="0">
+                                        <input type="text" maxlength="1" class="otp-input" data-index="1">
+                                        <input type="text" maxlength="1" class="otp-input" data-index="2">
+                                        <input type="text" maxlength="1" class="otp-input" data-index="3">
+                                        <input type="text" maxlength="1" class="otp-input" data-index="4">
+                                        <input type="text" maxlength="1" class="otp-input" data-index="5">
+                                    </div>
+
+                                    <div class="otp-actions">
+                                        <button type="button" id="verifyOtpBtn" class="btn-otp-verify" disabled>
+                                            <i class="fas fa-check-circle"></i> Verify OTP
+                                        </button>
+                                        <button type="button" id="resendOtpBtn" class="btn-otp-send" disabled>
+                                            <i class="fas fa-redo"></i> Resend OTP
+                                        </button>
+                                    </div>
+
+                                    <div class="otp-timer" id="otpTimer">
+                                        OTP expires in: <span id="timer">30</span> seconds
+                                    </div>
+
+                                    <div class="otp-success" id="otpSuccess">
+                                        <i class="fas fa-check-circle"></i> Phone number verified successfully!
+                                    </div>
+
+                                    <div class="otp-error" id="otpError">
+                                        <i class="fas fa-times-circle"></i> Invalid OTP. Please try again.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email">Email Address *</label>
+                                <input type="email" id="email" class="form-control"
+                                    placeholder="Enter your email address" required>
+                                <div class="error-message" id="emailError">Please enter a valid email address</div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="service">Service Required *</label>
+                                <select id="service" class="form-control" required>
+                                    <option value="">Select a service</option>
+                                    <option value="consultation">General Consultation</option>
+                                    <option value="cleaning">Teeth Cleaning</option>
+                                    <option value="root-canal">Root Canal Treatment</option>
+                                    <option value="cosmetic">Cosmetic Dentistry</option>
+                                    <option value="crown-bridge">Crown & Bridge</option>
+                                    <option value="pediatric">Pediatric Dentistry</option>
+                                    <option value="full-mouth">Full Mouth Rehabilitation</option>
+                                    <option value="orthodontic">Orthodontic Treatment</option>
+                                    <option value="periodontal">Periodontal Treatment</option>
+                                    <option value="implant">Dental Implants</option>
+                                    <option value="surgical">Oral Surgery</option>
+                                    <option value="whitening">Teeth Whitening</option>
+                                    <option value="other">Other</option>
+                                </select>
+                                <div class="error-message" id="serviceError">Please select a service</div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="appointmentDate">Appointment Date *</label>
+                                <div class="date-picker-container">
+                                    <input type="text" id="appointmentDate" class="form-control"
+                                        placeholder="Select a date" readonly required>
+                                    <button type="button" id="calendarToggle" class="calendar-toggle">
+                                        <i class="far fa-calendar"></i> Open Calendar
+                                    </button>
+
+                                    <!-- Calendar Container -->
+                                    <div class="calendar-container" id="calendarContainer">
+                                        <div class="calendar-header">
+                                            <h3 id="calendarMonthYear">April 2023</h3>
+                                            <div class="calendar-nav">
+                                                <button id="prevMonth"><i class="fas fa-chevron-left"></i></button>
+                                                <button id="todayButton">Today</button>
+                                                <button id="nextMonth"><i class="fas fa-chevron-right"></i></button>
+                                            </div>
+                                        </div>
+
+                                        <div class="calendar-weekdays">
+                                            <div>Sun</div>
+                                            <div>Mon</div>
+                                            <div>Tue</div>
+                                            <div>Wed</div>
+                                            <div>Thu</div>
+                                            <div>Fri</div>
+                                            <div>Sat</div>
+                                        </div>
+
+                                        <div class="calendar-days" id="calendarDays">
+                                            <!-- Calendar days will be generated by JavaScript -->
+                                        </div>
+
+                                        <div class="selected-date-display" id="selectedDateDisplay">
+                                            No date selected
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="error-message" id="dateError">Please select a date</div>
+                                <p style="font-size: 14px; color: var(--gray); margin-top: 5px; text-align: left;">Past
+                                    dates are not
+                                    available for selection.</p>
+                            </div>
+
+                            <div class="form-group">
+                                <div class="time-slots-container">
+                                    <div class="time-slots-title">
+                                        Preferred Time Slot (30-minute intervals) *
+                                        <button type="button" id="timeSlotsToggle" class="time-slots-toggle-btn">
+                                            <i class="fas fa-chevron-down"></i>
+                                            <span>Show Time Slots</span>
+                                        </button>
+                                    </div>
+
+                                    <div class="time-slots" id="timeSlots">
+                                        <!-- Time slots will be generated by JavaScript -->
+                                    </div>
+                                    <div class="error-message" id="timeError">Please select a time slot</div>
+
+                                    <div class="slot-status">
+                                        <span><span class="status-dot status-available"></span> Available</span>
+                                        <span><span class="status-dot status-pending"></span> Being Booked</span>
+                                        <span><span class="status-dot status-booked"></span> Booked</span>
+                                    </div>
+
+                                    <p class="slot-info"
+                                        style="font-size: 14px; color: var(--gray); margin-top: 10px; text-align: left;">
+                                        <i class="fas fa-info-circle"></i> Only one appointment per time slot. Each slot
+                                        is
+                                        30 minutes.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="message">Additional Notes (Optional)</label>
+                                <textarea id="message" class="form-control"
+                                    placeholder="Any specific concerns, symptoms, or requirements..."
+                                    rows="4"></textarea>
+                            </div>
+
+                            <button type="submit" id="submitAppointmentBtn" class="btn-submit" disabled>
+                                <i class="fas fa-calendar-check"></i>
+                                Book Appointment Now
+                            </button>
+
+                            <div id="successMessage" class="success-message">
+                                <i class="fas fa-check-circle"></i> Your appointment has been successfully booked! We
+                                will
+                                confirm via email or phone.
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Appointment Information -->
+                    <div class="appointment-info">
+                        <h2 class="info-title">Why Choose ANANDI Dental?</h2>
+
+                        <div class="info-item">
+                            <div class="info-icon">
+                                <i class="fas fa-user-md"></i>
+                            </div>
+                            <div class="info-text">
+                                <h4>Expert Dental Care</h4>
+                                <p>Dr. Priya Amle (B.D.S, MUHS) with 10+ years of experience providing gentle, effective
+                                    dental treatments.</p>
+                            </div>
+                        </div>
+
+                        <div class="info-item">
+                            <div class="info-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="info-text">
+                                <h4>Flexible Scheduling</h4>
+                                <p>Extended hours and weekend appointments available to accommodate your busy lifestyle.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="info-item">
+                            <div class="info-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <div class="info-text">
+                                <h4>Safe & Sterile Environment</h4>
+                                <p>State-of-the-art sterilization protocols ensuring your safety and peace of mind.</p>
+                            </div>
+                        </div>
+
+                        <div class="clinic-hours">
+                            <h4><i class="fas fa-clock"></i> Clinic Hours</h4>
+                            <ul class="hours-list">
+                                <li>
+                                    <span>Monday - Friday</span>
+                                    <span>10:00 AM - 8:00 PM</span>
+                                </li>
+                                <li>
+                                    <span>Saturday</span>
+                                    <span>10:00 AM - 7:00 PM</span>
+                                </li>
+                                <li>
+                                    <span>Sunday</span>
+                                    <span>Emergency Only</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Emergency Contact Banner -->
+                        <div class="emergency-banner">
+                            <h3>
+                                <i class="fas fa-phone-volume"></i> Dental Emergency?
+                            </h3>
+                            <p>For dental emergencies, call us directly for immediate assistance.</p>
+                            <a href="tel:+918988887688" class="btn btn-emergency"
+                                style="font-size: 1.1rem; padding: 12px 25px;">
+                                <i class="fas fa-phone"></i> Emergency Call: +91 8988887688
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-column">
+                        <h3>ANANDI Dental</h3>
+                        <p>Providing exceptional dental care with a focus on patient comfort and satisfaction since
+                            2015.
+                        </p>
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="https://www.instagram.com/anandi_dental_clinic" target="_blank">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        </div>
+                    </div>
+                    <div class="footer-column">
+                        <h3>Quick Links</h3>
+                        <ul class="footer-links">
+                            <li><a href="home.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+                            <li><a href="service.html"><i class="fas fa-chevron-right"></i> Services</a></li>
+                            <li><a href="about.html"><i class="fas fa-chevron-right"></i> About</a></li>>
+                            <li><a href="gallery.html"><i class="fas fa-chevron-right"></i> Gallery</a></li>
+                            <li><a href="emergency.html"><i class="fas fa-chevron-right"></i> Emergency Care</a></li>
+                            <li><a href="appointment.html"><i class="fas fa-chevron-right"></i> Book Appointment</a>
+                            </li>
+                            <li><a href="contact.html"><i class="fas fa-chevron-right"></i> Contact Us</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h3>Our Services</h3>
+                        <ul class="footer-links">
+                            <li><a href="service.html"><i class="fas fa-chevron-right"></i> Root Canal Treatment</a>
+                            </li>
+                            <li><a href="service.html"><i class="fas fa-chevron-right"></i> Cosmetic Dentistry</a>
+                            </li>
+                            <li><a href="service.html"><i class="fas fa-chevron-right"></i> Dental Implants</a></li>
+                            <li><a href="service.html"><i class="fas fa-chevron-right"></i> Orthodontics</a></li>
+                            <li><a href="service.html"><i class="fas fa-chevron-right"></i> Pediatric Dentistry</a>
+                            </li>
+                            <li><a href="service.html"><i class="fas fa-chevron-right"></i> Teeth Cleaning</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h3>Contact Info</h3>
+                        <ul class="footer-contact">
+                            <li>
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Kai.Raosaheb Amle Complex, Ramgopal Nagar, Padegaon, Chhatrapati Shambhaji Nagar,
+                                    Maharashtra 431001</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-phone"></i>
+                                <span>+91 8988887688</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-envelope"></i>
+                                <span>drpriyabansodeamle@gmail.com</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-clock"></i>
+                                <span>Mon-Fri: 10AM-8PM | Sat: 10AM-7PM</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>&copy; 2025 ANANDI Dental. All Rights Reserved. | Designed with <i class="fas fa-heart"
+                            style="color: #ff6b6b;"></i> for your smile</p>
+                </div>
+            </div>
+        </footer>
+
+        <script>
+            // ========== NOTIFICATION SYSTEM ==========
+            class NotificationSystem {
+                constructor() {
+                    this.container = document.getElementById('notificationContainer');
+                    this.notifications = [];
+                }
+
+                showNotification(type, title, message, duration = 5000) {
+                    const notificationId = 'notification-' + Date.now();
+
+                    const notification = document.createElement('div');
+                    notification.className = `notification notification-${type}`;
+                    notification.id = notificationId;
+
+                    let icon = '';
+                    switch (type) {
+                        case 'success':
+                            icon = '<i class="fas fa-check-circle"></i>';
+                            break;
+                        case 'error':
+                            icon = '<i class="fas fa-exclamation-circle"></i>';
+                            break;
+                        case 'warning':
+                            icon = '<i class="fas fa-exclamation-triangle"></i>';
+                            break;
+                        case 'info':
+                            icon = '<i class="fas fa-info-circle"></i>';
+                            break;
+                    }
+
+                    notification.innerHTML = `
+                    <div class="notification-icon">
+                        ${icon}
+                    </div>
+                    <div class="notification-content">
+                        <h4>${title}</h4>
+                        <p>${message}</p>
+                    </div>
+                    <button class="notification-close" onclick="notificationSystem.removeNotification('${notificationId}')">
+                        <i class="fas fa-times"></i>
+                    </button>
+                `;
+
+                    this.container.appendChild(notification);
+
+                    // Show notification with animation
+                    setTimeout(() => {
+                        notification.classList.add('show');
+                    }, 10);
+
+                    // Store notification
+                    this.notifications.push({
+                        id: notificationId,
+                        element: notification,
+                        timeout: null
+                    });
+
+                    // Auto remove after duration
+                    const timeout = setTimeout(() => {
+                        this.removeNotification(notificationId);
+                    }, duration);
+
+                    // Store timeout reference
+                    const notifIndex = this.notifications.findIndex(n => n.id === notificationId);
+                    if (notifIndex !== -1) {
+                        this.notifications[notifIndex].timeout = timeout;
+                    }
+
+                    return notificationId;
+                }
+
+                removeNotification(notificationId) {
+                    const notifIndex = this.notifications.findIndex(n => n.id === notificationId);
+                    if (notifIndex === -1) return;
+
+                    const notification = this.notifications[notifIndex];
+                    notification.element.classList.remove('show');
+                    notification.element.classList.add('hide');
+
+                    // Clear timeout if exists
+                    if (notification.timeout) {
+                        clearTimeout(notification.timeout);
+                    }
+
+                    // Remove from DOM after animation
+                    setTimeout(() => {
+                        if (notification.element.parentNode) {
+                            notification.element.parentNode.removeChild(notification.element);
+                        }
+                    }, 400);
+
+                    // Remove from array
+                    this.notifications.splice(notifIndex, 1);
+                }
+
+                clearAll() {
+                    this.notifications.forEach(notification => {
+                        this.removeNotification(notification.id);
+                    });
+                }
+            }
+
+            // Create global notification system instance
+            const notificationSystem = new NotificationSystem();
+
+            // ========== 1. MOBILE NAVIGATION ==========
+            const navToggle = document.getElementById('navToggle');
+            const navMenu = document.getElementById('navMenu');
+            const mobileOverlay = document.getElementById('mobileOverlay');
+            const aboutDropdown = document.getElementById('aboutDropdown');
+            const mediaDropdown = document.getElementById('mediaDropdown');
+
+            function initNavigation() {
+                // Toggle mobile menu
+                navToggle.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    navMenu.classList.toggle('active');
+                    mobileOverlay.classList.toggle('active');
+                    navToggle.innerHTML = navMenu.classList.contains('active')
+                        ? '<i class="fas fa-times"></i>'
+                        : '<i class="fas fa-bars"></i>';
+
+                    if (navMenu.classList.contains('active')) {
+                        document.body.style.overflow = 'hidden';
+                    } else {
+                        document.body.style.overflow = '';
+                    }
+
+                    if (!navMenu.classList.contains('active')) {
+                        aboutDropdown.classList.remove('active');
+                        mediaDropdown.classList.remove('active');
+                    }
+                });
+
+                mobileOverlay.addEventListener('click', () => {
+                    navMenu.classList.remove('active');
+                    mobileOverlay.classList.remove('active');
+                    navToggle.innerHTML = '<i class="fas fa-bars"></i>';
+                    document.body.style.overflow = '';
+
+                    aboutDropdown.classList.remove('active');
+                    mediaDropdown.classList.remove('active');
+                });
+
+                function setupDropdown(dropdown) {
+                    const dropdownLink = dropdown.querySelector('a');
+                    const dropdownArrow = dropdown.querySelector('.dropdown-arrow');
+                    const dropdownContent = dropdown.querySelector('.dropdown-content');
+
+                    function showDropdown() {
+                        dropdown.classList.add('active');
+                        dropdownContent.style.animation = 'none';
+                        dropdownContent.offsetHeight;
+                        dropdownContent.style.animation = 'fadeInDown 0.3s ease forwards';
+
+                        const links = dropdownContent.querySelectorAll('a');
+                        links.forEach((link, index) => {
+                            link.style.animation = 'none';
+                            link.offsetHeight;
+                            link.style.animation = `slideInLeft 0.4s ease forwards ${index * 0.1}s`;
+                        });
+                    }
+
+                    function hideDropdown() {
+                        dropdown.classList.remove('active');
+                    }
+
+                    if (dropdownArrow) {
+                        dropdownArrow.addEventListener('click', (e) => {
+                            e.preventDefault();
+                            e.stopPropagation();
+
+                            if (window.innerWidth <= 992) {
+                                if (dropdown.classList.contains('active')) {
+                                    hideDropdown();
+                                } else {
+                                    showDropdown();
+
+                                    document.querySelectorAll('.dropdown').forEach(otherDropdown => {
+                                        if (otherDropdown !== dropdown && otherDropdown.classList.contains('active')) {
+                                            otherDropdown.classList.remove('active');
+                                        }
+                                    });
+                                }
+                            } else {
+                                showDropdown();
+
+                                document.querySelectorAll('.dropdown').forEach(otherDropdown => {
+                                    if (otherDropdown !== dropdown && otherDropdown.classList.contains('active')) {
+                                        otherDropdown.classList.remove('active');
+                                    }
+                                });
+                            }
+                        });
+                    }
+
+                    dropdownLink.addEventListener('click', (e) => {
+                        if (window.innerWidth <= 992) {
+                            e.preventDefault();
+
+                            if (dropdown.classList.contains('active')) {
+                                hideDropdown();
+                            } else {
+                                showDropdown();
+
+                                document.querySelectorAll('.dropdown').forEach(otherDropdown => {
+                                    if (otherDropdown !== dropdown && otherDropdown.classList.contains('active')) {
+                                        otherDropdown.classList.remove('active');
+                                    }
+                                });
+                            }
+                        }
+                    });
+
+                    if (window.innerWidth > 992) {
+                        dropdown.addEventListener('mouseenter', () => {
+                            showDropdown();
+                        });
+
+                        dropdown.addEventListener('mouseleave', () => {
+                            setTimeout(() => {
+                                if (!dropdown.matches(':hover')) {
+                                    hideDropdown();
+                                }
+                            }, 100);
+                        });
+                    }
+                }
+
+                setupDropdown(aboutDropdown);
+                setupDropdown(mediaDropdown);
+
+                document.querySelectorAll('.nav-menu a:not(.dropdown > a)').forEach(link => {
+                    link.addEventListener('click', () => {
+                        if (window.innerWidth <= 992) {
+                            navMenu.classList.remove('active');
+                            mobileOverlay.classList.remove('active');
+                            navToggle.innerHTML = '<i class="fas fa-bars"></i>';
+                            document.body.style.overflow = '';
+                        }
+                    });
+                });
+
+                document.addEventListener('click', (e) => {
+                    if (window.innerWidth > 992) {
+                        if (!e.target.closest('.dropdown')) {
+                            aboutDropdown.classList.remove('active');
+                            mediaDropdown.classList.remove('active');
+                        }
+                    }
+                });
+
+                document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                    anchor.addEventListener('click', function (e) {
+                        const targetId = this.getAttribute('href');
+                        if (targetId === '#' || targetId === '#!') return;
+
+                        const targetElement = document.querySelector(targetId);
+                        if (targetElement) {
+                            e.preventDefault();
+
+                            if (window.innerWidth <= 992 && navMenu.classList.contains('active')) {
+                                navMenu.classList.remove('active');
+                                mobileOverlay.classList.remove('active');
+                                navToggle.innerHTML = '<i class="fas fa-bars"></i>';
+                                document.body.style.overflow = '';
+                            }
+
+                            const headerHeight = document.querySelector('header').offsetHeight;
+                            window.scrollTo({
+                                top: targetElement.offsetTop - headerHeight - 10,
+                                behavior: 'smooth'
+                            });
+                        }
+                    });
+                });
+
+                window.addEventListener('scroll', function () {
+                    const header = document.querySelector('header');
+                    if (window.scrollY > 50) {
+                        header.style.backgroundColor = 'rgba(255, 255, 255, 0.98)';
+                        header.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.1)';
+                    } else {
+                        header.style.backgroundColor = 'rgba(255, 255, 255, 0.98)';
+                        header.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.05)';
+                    }
+                });
+
+                window.addEventListener('resize', function () {
+                    if (window.innerWidth > 992) {
+                        navMenu.classList.remove('active');
+                        mobileOverlay.classList.remove('active');
+                        navToggle.innerHTML = '<i class="fas fa-bars"></i>';
+                        document.body.style.overflow = '';
+
+                        aboutDropdown.classList.remove('active');
+                        mediaDropdown.classList.remove('active');
+
+                        const timeSlots = document.getElementById('timeSlots');
+                        if (timeSlots) {
+                            timeSlots.style.display = 'grid';
+                            timeSlots.classList.remove('active');
+                        }
+
+                        const toggleBtn = document.getElementById('timeSlotsToggle');
+                        if (toggleBtn) {
+                            toggleBtn.style.display = 'none';
+                        }
+                    } else {
+                        const timeSlots = document.getElementById('timeSlots');
+                        if (timeSlots) {
+                            timeSlots.style.display = 'none';
+                        }
+
+                        const toggleBtn = document.getElementById('timeSlotsToggle');
+                        if (toggleBtn) {
+                            toggleBtn.style.display = 'flex';
+                        }
+                    }
+                });
+
+                const timeSlotsToggle = document.getElementById('timeSlotsToggle');
+                if (timeSlotsToggle) {
+                    timeSlotsToggle.addEventListener('click', function () {
+                        const timeSlots = document.getElementById('timeSlots');
+                        if (timeSlots) {
+                            timeSlots.classList.toggle('active');
+                            if (timeSlots.classList.contains('active')) {
+                                this.innerHTML = '<i class="fas fa-chevron-up"></i><span>Hide Time Slots</span>';
+                                timeSlots.style.display = 'grid';
+                            } else {
+                                this.innerHTML = '<i class="fas fa-chevron-down"></i><span>Show Time Slots</span>';
+                                timeSlots.style.display = 'none';
+                            }
+                        }
+                    });
+                }
+            }
+
+            // ========== 2. APPOINTMENT BOOKING SYSTEM ==========
+            const CONFIG = {
+                CLINIC_HOURS: {
+                    WEEKDAY_START: 10,
+                    WEEKDAY_END: 20,
+                    SATURDAY_START: 10,
+                    SATURDAY_END: 19,
+                    SUNDAY_EMERGENCY_ONLY: true
+                },
+                OTP_CONFIG: {
+                    LENGTH: 6,
+                    TIMEOUT: 30,
+                    RESEND_DELAY: 30
+                },
+                TIME_SLOT_DURATION: 30,
+                BOOKING_LOCK_TIMEOUT: 300
+            };
+
+            const bookingSystem = {
+                bookedSlots: JSON.parse(localStorage.getItem('anandiBookedSlots')) || {},
+                pendingSlots: JSON.parse(localStorage.getItem('anandiPendingSlots')) || {},
+
+                isSlotAvailable(dateStr, timeStr) {
+                    const slotKey = `${dateStr}_${timeStr}`;
+
+                    if (this.bookedSlots[slotKey]) {
+                        return false;
+                    }
+
+                    if (this.pendingSlots[slotKey]) {
+                        const pendingSince = this.pendingSlots[slotKey].timestamp;
+                        const now = Date.now();
+                        const timeElapsed = (now - pendingSince) / 1000;
+
+                        if (timeElapsed < CONFIG.BOOKING_LOCK_TIMEOUT) {
+                            return false;
+                        } else {
+                            delete this.pendingSlots[slotKey];
+                            this.savePendingSlots();
+                            return true;
+                        }
+                    }
+
+                    return true;
+                },
+
+                reserveSlot(dateStr, timeStr, userId) {
+                    const slotKey = `${dateStr}_${timeStr}`;
+
+                    if (this.isSlotAvailable(dateStr, timeStr)) {
+                        this.pendingSlots[slotKey] = {
+                            userId: userId,
+                            timestamp: Date.now(),
+                            reservedUntil: Date.now() + (CONFIG.BOOKING_LOCK_TIMEOUT * 1000)
+                        };
+                        this.savePendingSlots();
+                        return true;
+                    }
+                    return false;
+                },
+
+                confirmBooking(dateStr, timeStr, bookingData) {
+                    const slotKey = `${dateStr}_${timeStr}`;
+
+                    if (this.pendingSlots[slotKey]) {
+                        this.bookedSlots[slotKey] = {
+                            ...bookingData,
+                            bookedAt: Date.now(),
+                            bookingId: 'AN' + Date.now() + Math.floor(Math.random() * 1000)
+                        };
+                        delete this.pendingSlots[slotKey];
+
+                        this.saveBookedSlots();
+                        this.savePendingSlots();
+
+                        return this.bookedSlots[slotKey].bookingId;
+                    }
+                    return null;
+                },
+
+                releaseSlot(dateStr, timeStr) {
+                    const slotKey = `${dateStr}_${timeStr}`;
+                    if (this.pendingSlots[slotKey]) {
+                        delete this.pendingSlots[slotKey];
+                        this.savePendingSlots();
+                        return true;
+                    }
+                    return false;
+                },
+
+                saveBookedSlots() {
+                    localStorage.setItem('anandiBookedSlots', JSON.stringify(this.bookedSlots));
+                },
+
+                savePendingSlots() {
+                    localStorage.setItem('anandiPendingSlots', JSON.stringify(this.pendingSlots));
+                },
+
+                cleanupExpiredSlots() {
+                    const now = Date.now();
+                    let cleaned = false;
+
+                    for (const [slotKey, slotData] of Object.entries(this.pendingSlots)) {
+                        const timeElapsed = (now - slotData.timestamp) / 1000;
+                        if (timeElapsed >= CONFIG.BOOKING_LOCK_TIMEOUT) {
+                            delete this.pendingSlots[slotKey];
+                            cleaned = true;
+                        }
+                    }
+
+                    if (cleaned) {
+                        this.savePendingSlots();
+                    }
+                },
+
+                init() {
+                    this.cleanupExpiredSlots();
+                    setInterval(() => this.cleanupExpiredSlots(), 60000);
+                }
+            };
+
+            // ========== 3. CALENDAR FUNCTIONALITY ==========
+            let currentDate = new Date();
+            let selectedDate = new Date();
+            let currentMonth = currentDate.getMonth();
+            let currentYear = currentDate.getFullYear();
+
+            const calendarContainer = document.getElementById('calendarContainer');
+            const calendarToggle = document.getElementById('calendarToggle');
+            const appointmentDateInput = document.getElementById('appointmentDate');
+            const calendarMonthYear = document.getElementById('calendarMonthYear');
+            const calendarDays = document.getElementById('calendarDays');
+            const prevMonthBtn = document.getElementById('prevMonth');
+            const nextMonthBtn = document.getElementById('nextMonth');
+            const todayBtn = document.getElementById('todayButton');
+            const selectedDateDisplay = document.getElementById('selectedDateDisplay');
+            const timeSlots = document.getElementById('timeSlots');
+
+            function initCalendar() {
+                bookingSystem.init();
+
+                renderCalendar(currentMonth, currentYear);
+
+                calendarToggle.addEventListener('click', function () {
+                    calendarContainer.style.display = calendarContainer.style.display === 'block' ? 'none' : 'block';
+                    if (calendarContainer.style.display === 'block') {
+                        calendarToggle.innerHTML = '<i class="far fa-calendar-times"></i> Close Calendar';
+                        calendarToggle.classList.add('active');
+                    } else {
+                        calendarToggle.innerHTML = '<i class="far fa-calendar"></i> Open Calendar';
+                        calendarToggle.classList.remove('active');
+                    }
+                });
+
+                document.addEventListener('click', function (event) {
+                    if (!calendarContainer.contains(event.target) &&
+                        !calendarToggle.contains(event.target) &&
+                        !appointmentDateInput.contains(event.target)) {
+                        calendarContainer.style.display = 'none';
+                        calendarToggle.innerHTML = '<i class="far fa-calendar"></i> Open Calendar';
+                        calendarToggle.classList.remove('active');
+                    }
+                });
+
+                prevMonthBtn.addEventListener('click', function () {
+                    currentMonth--;
+                    if (currentMonth < 0) {
+                        currentMonth = 11;
+                        currentYear--;
+                    }
+                    renderCalendar(currentMonth, currentYear);
+                });
+
+                nextMonthBtn.addEventListener('click', function () {
+                    currentMonth++;
+                    if (currentMonth > 11) {
+                        currentMonth = 0;
+                        currentYear++;
+                    }
+                    renderCalendar(currentMonth, currentYear);
+                });
+
+                todayBtn.addEventListener('click', function () {
+                    currentDate = new Date();
+                    currentMonth = currentDate.getMonth();
+                    currentYear = currentDate.getFullYear();
+                    renderCalendar(currentMonth, currentYear);
+                    selectDate(new Date());
+                });
+
+                selectDate(new Date());
+            }
+
+            function renderCalendar(month, year) {
+                const monthNames = ["January", "February", "March", "April", "May", "June",
+                    "July", "August", "September", "October", "November", "December"];
+                calendarMonthYear.textContent = `${monthNames[month]} ${year}`;
+                calendarDays.innerHTML = '';
+
+                const firstDay = new Date(year, month, 1);
+                const firstDayIndex = firstDay.getDay();
+                const lastDay = new Date(year, month + 1, 0);
+                const lastDate = lastDay.getDate();
+                const prevLastDay = new Date(year, month, 0);
+                const prevLastDate = prevLastDay.getDate();
+                const today = new Date();
+                const todayMidnight = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+
+                let dayCounter = 0;
+
+                for (let i = firstDayIndex; i > 0; i--) {
+                    const day = document.createElement('div');
+                    day.className = 'calendar-day disabled past';
+                    day.textContent = prevLastDate - i + 1;
+                    calendarDays.appendChild(day);
+                    dayCounter++;
+                }
+
+                for (let i = 1; i <= lastDate; i++) {
+                    const day = document.createElement('div');
+                    day.className = 'calendar-day';
+                    day.textContent = i;
+
+                    const dayDate = new Date(year, month, i);
+                    const dayOfWeek = dayDate.getDay();
+
+                    if (dayDate < todayMidnight) {
+                        day.classList.add('past');
+                        day.classList.add('disabled');
+                    }
+
+                    if (dayDate.getTime() === todayMidnight.getTime()) {
+                        day.classList.add('today');
+                    }
+
+                    if (selectedDate &&
+                        selectedDate.getDate() === i &&
+                        selectedDate.getMonth() === month &&
+                        selectedDate.getFullYear() === year) {
+                        day.classList.add('selected');
+                    }
+
+                    if (dayOfWeek === 0 || dayOfWeek === 6) {
+                        day.classList.add('weekend');
+                    }
+
+                    if (!day.classList.contains('past')) {
+                        day.addEventListener('click', function () {
+                            selectDate(new Date(year, month, i));
+                        });
+                    }
+
+                    calendarDays.appendChild(day);
+                    dayCounter++;
+                }
+
+                let nextMonthDay = 1;
+                while (dayCounter % 7 !== 0) {
+                    const day = document.createElement('div');
+                    day.className = 'calendar-day disabled';
+                    day.textContent = nextMonthDay;
+                    calendarDays.appendChild(day);
+                    nextMonthDay++;
+                    dayCounter++;
+                }
+
+                updateSelectedDateDisplay();
+            }
+
+            function selectDate(date) {
+                selectedDate = date;
+                const formattedDate = formatDate(date);
+                appointmentDateInput.value = formattedDate;
+                currentMonth = date.getMonth();
+                currentYear = date.getFullYear();
+
+                // Agar date change ho rahi hai to "No Available Slots Today" message remove karo
+                const existingNoSlotsMsg = document.querySelector('.no-slots-message');
+                if (existingNoSlotsMsg) {
+                    existingNoSlotsMsg.remove();
+                }
+
+                renderCalendar(currentMonth, currentYear);
+                generateTimeSlots(date);
+                calendarContainer.style.display = 'none';
+                calendarToggle.innerHTML = '<i class="far fa-calendar"></i> Open Calendar';
+                calendarToggle.classList.remove('active');
+
+                // Clear date error
+                document.getElementById('dateError').classList.remove('show');
+            }
+
+            function formatDate(date) {
+                const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+                return date.toLocaleDateString('en-US', options);
+            }
+
+            function updateSelectedDateDisplay() {
+                if (selectedDate) {
+                    selectedDateDisplay.textContent = `Selected: ${formatDate(selectedDate)}`;
+                } else {
+                    selectedDateDisplay.textContent = 'No date selected';
+                }
+            }
+
+            function generateTimeSlots(date) {
+                timeSlots.innerHTML = '';
+
+                const dayOfWeek = date.getDay();
+                const isSaturday = dayOfWeek === 6;
+                const isSunday = dayOfWeek === 0;
+                const now = new Date();
+                const isToday = date.toDateString() === now.toDateString();
+                const dateStr = date.toISOString().split('T')[0];
+
+                const startHour = CONFIG.CLINIC_HOURS.WEEKDAY_START;
+                const endHour = isSaturday ? CONFIG.CLINIC_HOURS.SATURDAY_END : CONFIG.CLINIC_HOURS.WEEKDAY_END;
+
+                if (isSunday) {
+                    timeSlots.innerHTML = '';
+                    const sundayMessage = document.createElement('div');
+                    sundayMessage.style.gridColumn = '1 / -1';
+                    sundayMessage.style.textAlign = 'center';
+                    sundayMessage.style.padding = '20px';
+                    sundayMessage.style.background = 'rgba(255, 71, 87, 0.1)';
+                    sundayMessage.style.borderRadius = '10px';
+                    sundayMessage.style.border = '2px solid var(--emergency)';
+                    sundayMessage.style.color = 'var(--emergency)';
+                    sundayMessage.innerHTML = `
+                    <h4 style="margin-bottom: 10px;"><i class="fas fa-exclamation-circle"></i> Sunday Schedule</h4>
+                    <p>Sunday appointments are for <strong>emergencies only</strong>.</p>
+                    <p>Please call <strong>+91 8988887688</strong> for immediate assistance.</p>
+                    <a href="#appointment-booking" class="btn btn-emergency" style="margin-top: 15px; display: inline-block;">
+                        <i class="fas fa-ambulance"></i> Emergency Contact
+                    </a>
+                `;
+                    timeSlots.appendChild(sundayMessage);
+
+                    // Purana "No Available Slots Today" message remove karo agar exist karta hai
+                    const existingNoSlotsMsg = timeSlots.parentNode.querySelector('.no-slots-message');
+                    if (existingNoSlotsMsg) {
+                        existingNoSlotsMsg.remove();
+                    }
+
+                    if (timeSlotsToggle) {
+                        timeSlotsToggle.style.display = 'none';
+                    }
+
+                    return;
+                } else {
+                    if (timeSlotsToggle && window.innerWidth <= 992) {
+                        timeSlotsToggle.style.display = 'flex';
+                    }
+                }
+
+                for (let hour = startHour; hour < endHour; hour++) {
+                    for (let minute = 0; minute < 60; minute += CONFIG.TIME_SLOT_DURATION) {
+                        const time = formatTime(hour, minute);
+                        const timeSlot = document.createElement('div');
+                        const timeStr = formatTime(hour, minute);
+
+                        const isAvailable = bookingSystem.isSlotAvailable(dateStr, timeStr);
+
+                        let isPastTime = false;
+                        if (isToday) {
+                            const slotTime = new Date();
+                            slotTime.setHours(hour, minute, 0, 0);
+                            if (slotTime <= now) {
+                                isPastTime = true;
+                            }
+                        }
+
+                        if (isPastTime) {
+                            timeSlot.className = 'time-slot disabled';
+                            timeSlot.title = 'This time slot has passed. Please select a future time.';
+                        } else if (!isAvailable) {
+                            const slotKey = `${dateStr}_${timeStr}`;
+                            if (bookingSystem.bookedSlots[slotKey]) {
+                                timeSlot.className = 'time-slot booked';
+                                timeSlot.title = 'This slot is already booked.';
+                            } else if (bookingSystem.pendingSlots[slotKey]) {
+                                timeSlot.className = 'time-slot pending';
+                                const pendingSince = bookingSystem.pendingSlots[slotKey].timestamp;
+                                const now = Date.now();
+                                const timeElapsed = Math.floor((now - pendingSince) / 1000);
+                                const timeLeft = CONFIG.BOOKING_LOCK_TIMEOUT - timeElapsed;
+                                const minutesLeft = Math.floor(timeLeft / 60);
+                                const secondsLeft = timeLeft % 60;
+                                timeSlot.title = `Slot being booked (available in ${minutesLeft}:${secondsLeft.toString().padStart(2, '0')})`;
+                            }
+                        } else {
+                            timeSlot.className = 'time-slot available';
+                            timeSlot.title = 'Click to select this time slot';
+                            timeSlot.setAttribute('data-time', timeStr);
+
+                            timeSlot.addEventListener('click', function () {
+                                if (!bookingSystem.isSlotAvailable(dateStr, timeStr)) {
+                                    notificationSystem.showNotification('error', 'Slot Unavailable', 'This time slot is no longer available. Please select another slot.');
+                                    generateTimeSlots(date);
+                                    return;
+                                }
+
+                                document.querySelectorAll('.time-slot').forEach(slot => {
+                                    slot.classList.remove('selected');
+                                });
+                                this.classList.add('selected');
+
+                                // Clear time error
+                                document.getElementById('timeError').classList.remove('show');
+
+                                const banner = document.getElementById('bookingStatusBanner');
+                                const bannerText = document.getElementById('bookingStatusText');
+                                bannerText.textContent = `You have selected ${timeStr}. Complete booking within 5 minutes.`;
+                                banner.style.display = 'block';
+                            });
+                        }
+
+                        timeSlot.textContent = time;
+                        timeSlots.appendChild(timeSlot);
+                    }
+                }
+
+                if (isSaturday) {
+                    const saturdayNote = document.createElement('p');
+                    saturdayNote.style.fontSize = '14px';
+                    saturdayNote.style.color = 'var(--secondary)';
+                    saturdayNote.style.marginTop = '10px';
+                    saturdayNote.style.fontWeight = '600';
+                    saturdayNote.innerHTML = '<i class="fas fa-info-circle"></i> Saturday appointments available until 7:00 PM';
+                    timeSlots.parentNode.insertBefore(saturdayNote, timeSlots.nextSibling);
+                }
+
+                if (isToday) {
+                    const allSlots = document.querySelectorAll('.time-slot');
+                    const availableSlots = Array.from(allSlots).filter(slot =>
+                        slot.classList.contains('available') && !slot.classList.contains('disabled')
+                    );
+
+                    if (availableSlots.length === 0) {
+                        // Purana message remove karo agar hai to
+                        const existingNoSlotsMsg = timeSlots.parentNode.querySelector('.no-slots-message');
+                        if (existingNoSlotsMsg) {
+                            existingNoSlotsMsg.remove();
+                        }
+
+                        // Naya message add karo
+                        const noSlotsMessage = document.createElement('div');
+                        noSlotsMessage.className = 'no-slots-message';
+                        noSlotsMessage.style.gridColumn = '1 / -1';
+                        noSlotsMessage.style.textAlign = 'center';
+                        noSlotsMessage.style.padding = '20px';
+                        noSlotsMessage.style.background = 'rgba(255, 158, 0, 0.1)';
+                        noSlotsMessage.style.borderRadius = '10px';
+                        noSlotsMessage.style.border = '2px solid var(--secondary)';
+                        noSlotsMessage.style.color = 'var(--secondary)';
+                        noSlotsMessage.style.marginTop = '15px';
+                        noSlotsMessage.innerHTML = `
+                        <h4 style="margin-bottom: 10px;"><i class="fas fa-clock"></i> No Available Slots Today</h4>
+                        <p>All time slots for today have passed. Please select a future date.</p>
+                    `;
+                        timeSlots.parentNode.insertBefore(noSlotsMessage, timeSlots.nextSibling);
+                    } else {
+                        // Agar koi available slot hai to message remove karo
+                        const existingNoSlotsMsg = timeSlots.parentNode.querySelector('.no-slots-message');
+                        if (existingNoSlotsMsg) {
+                            existingNoSlotsMsg.remove();
+                        }
+                    }
+                } else {
+                    // Agar future date hai to message remove karo
+                    const existingNoSlotsMsg = timeSlots.parentNode.querySelector('.no-slots-message');
+                    if (existingNoSlotsMsg) {
+                        existingNoSlotsMsg.remove();
+                    }
+                }
+
+                if (window.innerWidth <= 992) {
+                    timeSlots.style.display = 'none';
+                    if (timeSlotsToggle) {
+                        timeSlotsToggle.innerHTML = '<i class="fas fa-chevron-down"></i><span>Show Time Slots</span>';
+                        timeSlotsToggle.classList.remove('active');
+                    }
+                } else {
+                    timeSlots.style.display = 'grid';
+                }
+            }
+
+            function formatTime(hour, minute) {
+                const period = hour >= 12 ? 'PM' : 'AM';
+                const hour12 = hour % 12 || 12;
+                const minuteStr = minute.toString().padStart(2, '0');
+                return `${hour12}:${minuteStr} ${period}`;
+            }
+
+            // ========== 4. FORM VALIDATION ==========
+            const fullNameInput = document.getElementById('fullName');
+            const phoneInput = document.getElementById('phone');
+            const emailInput = document.getElementById('email');
+            const serviceSelect = document.getElementById('service');
+            const submitAppointmentBtn = document.getElementById('submitAppointmentBtn');
+
+            // Validate name (only letters and spaces)
+            function validateName(name) {
+                // Only allow letters (including international characters) and spaces
+                return /^[A-Za-z\s]+$/.test(name) && name.trim().length >= 2;
+            }
+
+            // Validate Indian phone number
+            function validateIndianPhoneNumber(phone) {
+                if (phone.length !== 10) return false;
+                const firstDigit = phone.charAt(0);
+                return firstDigit >= '6' && firstDigit <= '9';
+            }
+
+            // Validate email
+            function validateEmail(email) {
+                const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                return re.test(email);
+            }
+
+            // Initialize form validation
+            function initFormValidation() {
+                // Name validation
+                fullNameInput.addEventListener('input', function () {
+                    const name = this.value;
+                    const nameError = document.getElementById('nameError');
+
+                    if (name.trim() === '') {
+                        this.classList.remove('error', 'success');
+                        nameError.classList.remove('show');
+                        return;
+                    }
+
+                    if (!validateName(name)) {
+                        this.classList.add('error');
+                        this.classList.remove('success');
+                        nameError.classList.add('show');
+                        nameError.textContent = 'Name should contain only letters and spaces (min 2 characters)';
+                    } else {
+                        this.classList.remove('error');
+                        this.classList.add('success');
+                        nameError.classList.remove('show');
+                    }
+                });
+
+                // Phone validation
+                phoneInput.addEventListener('input', function () {
+                    let value = this.value.replace(/\D/g, '');
+                    if (value.length > 10) value = value.substring(0, 10);
+                    this.value = value;
+
+                    const phoneError = document.getElementById('phoneError');
+
+                    if (value.trim() === '') {
+                        this.classList.remove('error', 'success');
+                        phoneError.classList.remove('show');
+                        return;
+                    }
+
+                    if (!validateIndianPhoneNumber(value)) {
+                        this.classList.add('error');
+                        this.classList.remove('success');
+                        phoneError.classList.add('show');
+                    } else {
+                        this.classList.remove('error');
+                        this.classList.add('success');
+                        phoneError.classList.remove('show');
+                    }
+                });
+
+                // Email validation
+                emailInput.addEventListener('input', function () {
+                    const email = this.value;
+                    const emailError = document.getElementById('emailError');
+
+                    if (email.trim() === '') {
+                        this.classList.remove('error', 'success');
+                        emailError.classList.remove('show');
+                        return;
+                    }
+
+                    if (!validateEmail(email)) {
+                        this.classList.add('error');
+                        this.classList.remove('success');
+                        emailError.classList.add('show');
+                    } else {
+                        this.classList.remove('error');
+                        this.classList.add('success');
+                        emailError.classList.remove('show');
+                    }
+                });
+
+                // Service validation
+                serviceSelect.addEventListener('change', function () {
+                    const serviceError = document.getElementById('serviceError');
+                    if (this.value === '') {
+                        this.classList.add('error');
+                        this.classList.remove('success');
+                        serviceError.classList.add('show');
+                    } else {
+                        this.classList.remove('error');
+                        this.classList.add('success');
+                        serviceError.classList.remove('show');
+                    }
+                });
+
+                // Date validation (when date is selected)
+                appointmentDateInput.addEventListener('click', function () {
+                    document.getElementById('dateError').classList.remove('show');
+                });
+
+                // Time slot validation (when time slot is selected)
+                timeSlots.addEventListener('click', function (e) {
+                    if (e.target.classList.contains('time-slot') && e.target.classList.contains('available')) {
+                        document.getElementById('timeError').classList.remove('show');
+                    }
+                });
+            }
+
+            // ========== 5. OTP VERIFICATION ==========
+            const sendOtpBtn = document.getElementById('sendOtpBtn');
+            const verifyOtpBtn = document.getElementById('verifyOtpBtn');
+            const resendOtpBtn = document.getElementById('resendOtpBtn');
+            const otpContainer = document.getElementById('otpContainer');
+            const otpInputs = document.querySelectorAll('.otp-input');
+            const otpTimer = document.getElementById('otpTimer');
+            const timerElement = document.getElementById('timer');
+            const otpSuccess = document.getElementById('otpSuccess');
+            const otpError = document.getElementById('otpError');
+            const bookingStatusBanner = document.getElementById('bookingStatusBanner');
+
+            let otpGenerated = '';
+            let timer = 30;
+            let countdown;
+            let isPhoneVerified = false;
+            let currentUserId = null;
+
+            function initOTP() {
+                currentUserId = 'user_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+
+                sendOtpBtn.addEventListener('click', function () {
+                    const phone = phoneInput.value.replace(/\D/g, '');
+
+                    // Validate phone number
+                    if (!validateIndianPhoneNumber(phone)) {
+                        notificationSystem.showNotification('error', 'Invalid Phone', 'Please enter a valid 10-digit Indian phone number (starting with 6-9).');
+                        phoneInput.focus();
+                        phoneInput.classList.add('error');
+                        document.getElementById('phoneError').classList.add('show');
+                        return;
+                    }
+
+                    const selectedTimeSlot = document.querySelector('.time-slot.selected');
+                    if (!selectedTimeSlot) {
+                        notificationSystem.showNotification('warning', 'Select Time Slot', 'Please select a time slot first.');
+                        return;
+                    }
+
+                    const dateStr = selectedDate.toISOString().split('T')[0];
+                    const timeStr = selectedTimeSlot.getAttribute('data-time');
+
+                    if (!bookingSystem.reserveSlot(dateStr, timeStr, currentUserId)) {
+                        notificationSystem.showNotification('error', 'Slot Unavailable', 'This time slot is no longer available. Please select another slot.');
+                        generateTimeSlots(selectedDate);
+                        return;
+                    }
+
+                    // Generate OTP
+                    otpGenerated = generateOTP();
+
+                    // Show notification
+                    notificationSystem.showNotification('info', 'OTP Sent', `Demo OTP: ${otpGenerated}\nIn production, this would be sent via SMS.`);
+
+                    console.log(`OTP for ${phone}: ${otpGenerated}`);
+
+                    otpContainer.style.display = 'block';
+                    startTimer();
+
+                    const bannerText = document.getElementById('bookingStatusText');
+                    bannerText.innerHTML = `<i class="fas fa-lock"></i> Time slot reserved for 5 minutes. Complete OTP verification within 30 seconds.`;
+                    bookingStatusBanner.style.display = 'block';
+
+                    setTimeout(() => {
+                        otpInputs[0].focus();
+                    }, 100);
+                });
+
+                resendOtpBtn.addEventListener('click', function () {
+                    const phone = phoneInput.value.replace(/\D/g, '');
+
+                    if (!validateIndianPhoneNumber(phone)) {
+                        notificationSystem.showNotification('error', 'Invalid Phone', 'Please enter a valid 10-digit Indian phone number.');
+                        return;
+                    }
+
+                    const selectedTimeSlot = document.querySelector('.time-slot.selected');
+                    if (selectedTimeSlot) {
+                        const dateStr = selectedDate.toISOString().split('T')[0];
+                        const timeStr = selectedTimeSlot.getAttribute('data-time');
+                        const slotKey = `${dateStr}_${timeStr}`;
+
+                        if (!bookingSystem.pendingSlots[slotKey] || bookingSystem.pendingSlots[slotKey].userId !== currentUserId) {
+                            if (bookingSystem.pendingSlots[slotKey]) {
+                                const pendingSince = bookingSystem.pendingSlots[slotKey].timestamp;
+                                const now = Date.now();
+                                const timeElapsed = (now - pendingSince) / 1000;
+
+                                if (timeElapsed >= CONFIG.BOOKING_LOCK_TIMEOUT) {
+                                    notificationSystem.showNotification('warning', 'Slot Expired', 'Your slot reservation has expired. Please select a new time slot.');
+                                    bookingSystem.releaseSlot(dateStr, timeStr);
+                                    bookingStatusBanner.style.display = 'none';
+                                    generateTimeSlots(selectedDate);
+                                    resetOTPVerification();
+                                    return;
+                                }
+                            } else {
+                                notificationSystem.showNotification('warning', 'Slot Invalid', 'Your slot reservation is no longer valid. Please select a new time slot.');
+                                resetOTPVerification();
+                                bookingStatusBanner.style.display = 'none';
+                                generateTimeSlots(selectedDate);
+                                return;
+                            }
+                        }
+                    }
+
+                    otpGenerated = generateOTP();
+                    notificationSystem.showNotification('info', 'New OTP Sent', `New Demo OTP: ${otpGenerated}`);
+
+                    otpInputs.forEach(input => {
+                        input.value = '';
+                        input.classList.remove('filled');
+                    });
+
+                    otpSuccess.style.display = 'none';
+                    otpError.style.display = 'none';
+                    startTimer();
+
+                    const bannerText = document.getElementById('bookingStatusText');
+                    bannerText.innerHTML = `<i class="fas fa-lock"></i> Slot reserved. New OTP sent. Complete verification within 30 seconds.`;
+                    bookingStatusBanner.style.display = 'block';
+
+                    otpInputs[0].focus();
+                });
+
+                otpInputs.forEach((input, index) => {
+                    input.addEventListener('input', function () {
+                        const value = this.value;
+
+                        if (!/^\d*$/.test(value)) {
+                            this.value = '';
+                            return;
+                        }
+
+                        if (value.length === 1 && index < otpInputs.length - 1) {
+                            otpInputs[index + 1].focus();
+                        }
+
+                        if (value.length === 1) {
+                            this.classList.add('filled');
+                        } else {
+                            this.classList.remove('filled');
+                        }
+
+                        const allFilled = Array.from(otpInputs).every(input => input.value.length === 1);
+                        verifyOtpBtn.disabled = !allFilled;
+                    });
+
+                    input.addEventListener('keydown', function (e) {
+                        if (e.key === 'Backspace' && this.value.length === 0 && index > 0) {
+                            otpInputs[index - 1].focus();
+                        }
+                    });
+                });
+
+                verifyOtpBtn.addEventListener('click', function () {
+                    const enteredOTP = Array.from(otpInputs).map(input => input.value).join('');
+
+                    const selectedTimeSlot = document.querySelector('.time-slot.selected');
+                    let slotKey = '';
+                    if (selectedTimeSlot) {
+                        const dateStr = selectedDate.toISOString().split('T')[0];
+                        const timeStr = selectedTimeSlot.getAttribute('data-time');
+                        slotKey = `${dateStr}_${timeStr}`;
+
+                        if (!bookingSystem.pendingSlots[slotKey] || bookingSystem.pendingSlots[slotKey].userId !== currentUserId) {
+                            if (bookingSystem.pendingSlots[slotKey]) {
+                                const pendingSince = bookingSystem.pendingSlots[slotKey].timestamp;
+                                const now = Date.now();
+                                const timeElapsed = (now - pendingSince) / 1000;
+
+                                if (timeElapsed >= CONFIG.BOOKING_LOCK_TIMEOUT) {
+                                    notificationSystem.showNotification('warning', 'Slot Expired', 'Your slot reservation has expired. Please select a new time slot.');
+                                    bookingSystem.releaseSlot(dateStr, timeStr);
+                                    resetOTPVerification();
+                                    bookingStatusBanner.style.display = 'none';
+                                    generateTimeSlots(selectedDate);
+                                    return;
+                                }
+                            } else {
+                                notificationSystem.showNotification('warning', 'Slot Invalid', 'Your slot reservation is no longer valid. Please select a new time slot.');
+                                resetOTPVerification();
+                                bookingStatusBanner.style.display = 'none';
+                                generateTimeSlots(selectedDate);
+                                return;
+                            }
+                        }
+                    }
+
+                    if (enteredOTP === otpGenerated) {
+                        otpSuccess.style.display = 'block';
+                        otpError.style.display = 'none';
+                        phoneInput.classList.add('phone-verified');
+                        isPhoneVerified = true;
+                        submitAppointmentBtn.disabled = false;
+
+                        clearInterval(countdown);
+                        otpTimer.style.display = 'none';
+
+                        const bannerText = document.getElementById('bookingStatusText');
+                        bannerText.innerHTML = `<i class="fas fa-check-circle"></i> Phone verified! Slot reserved for 5 minutes. Submit your appointment now.`;
+                        bookingStatusBanner.style.background = 'linear-gradient(135deg, #28a745, #20c997)';
+
+                        notificationSystem.showNotification('success', 'Phone Verified', 'Phone number verified successfully! You can now submit your appointment.');
+                    } else {
+                        otpSuccess.style.display = 'none';
+                        otpError.style.display = 'block';
+
+                        setTimeout(() => {
+                            otpInputs.forEach(input => {
+                                input.value = '';
+                                input.classList.remove('filled');
+                            });
+                            verifyOtpBtn.disabled = true;
+                            otpInputs[0].focus();
+                        }, 1000);
+                    }
+                });
+
+                phoneInput.addEventListener('input', function () {
+                    let value = this.value.replace(/\D/g, '');
+                    if (value.length > 10) value = value.substring(0, 10);
+                    this.value = value;
+
+                    if (isPhoneVerified) {
+                        resetOTPVerification();
+                        otpContainer.style.display = 'none';
+                    }
+                });
+
+                document.addEventListener('click', function (e) {
+                    if (e.target.classList.contains('time-slot') && e.target.classList.contains('available')) {
+                        if (isPhoneVerified) {
+                            resetOTPVerification();
+                            otpContainer.style.display = 'none';
+
+                            const selectedTimeSlot = document.querySelector('.time-slot.selected');
+                            if (selectedTimeSlot) {
+                                const dateStr = selectedDate.toISOString().split('T')[0];
+                                const timeStr = selectedTimeSlot.getAttribute('data-time');
+                                bookingSystem.releaseSlot(dateStr, timeStr);
+                            }
+                        }
+                    }
+                });
+            }
+
+            function generateOTP() {
+                return Math.floor(100000 + Math.random() * 900000).toString();
+            }
+
+            function startTimer() {
+                timer = 30;
+                timerElement.textContent = timer;
+                otpTimer.style.display = 'block';
+                otpTimer.classList.remove('warning');
+                sendOtpBtn.disabled = true;
+                resendOtpBtn.disabled = true;
+                verifyOtpBtn.disabled = true;
+
+                if (countdown) {
+                    clearInterval(countdown);
+                }
+
+                countdown = setInterval(() => {
+                    timer--;
+                    timerElement.textContent = timer;
+
+                    if (timer <= 10) {
+                        otpTimer.classList.add('warning');
+                    }
+
+                    if (timer <= 0) {
+                        clearInterval(countdown);
+                        otpTimer.style.display = 'none';
+                        resendOtpBtn.disabled = false;
+                        sendOtpBtn.disabled = false;
+
+                        const bannerText = document.getElementById('bookingStatusText');
+                        bannerText.innerHTML = `<i class="fas fa-exclamation-triangle"></i> OTP expired. Click "Resend OTP" to get a new code. Slot still reserved for 5 minutes total.`;
+                        bookingStatusBanner.style.background = 'linear-gradient(135deg, #ff9e00, #ff8500)';
+                        bookingStatusBanner.style.display = 'block';
+
+                        notificationSystem.showNotification('warning', 'OTP Expired', 'OTP has expired. Click "Resend OTP" to get a new verification code.');
+                    }
+                }, 1000);
+            }
+
+            function resetOTPVerification() {
+                otpGenerated = '';
+                otpInputs.forEach(input => {
+                    input.value = '';
+                    input.classList.remove('filled');
+                });
+                otpSuccess.style.display = 'none';
+                otpError.style.display = 'none';
+                verifyOtpBtn.disabled = true;
+                isPhoneVerified = false;
+                phoneInput.classList.remove('phone-verified');
+                submitAppointmentBtn.disabled = true;
+
+                if (countdown) {
+                    clearInterval(countdown);
+                }
+                otpTimer.style.display = 'none';
+                otpTimer.classList.remove('warning');
+            }
+
+            // ========== 6. FORM SUBMISSION ==========
+            const appointmentBookingForm = document.getElementById('appointmentBookingForm');
+            const successMessage = document.getElementById('successMessage');
+
+            function initForms() {
+                appointmentBookingForm.addEventListener('submit', function (e) {
+                    e.preventDefault();
+
+                    // Check all required fields
+                    let isValid = true;
+                    const name = fullNameInput.value.trim();
+                    const phone = phoneInput.value;
+                    const email = emailInput.value.trim();
+                    const service = serviceSelect.value;
+                    const dateStr = appointmentDateInput.value;
+                    const selectedTimeSlot = document.querySelector('.time-slot.selected');
+                    const timeStr = selectedTimeSlot ? selectedTimeSlot.getAttribute('data-time') : '';
+
+                    // Validate name
+                    if (!name || !validateName(name)) {
+                        fullNameInput.classList.add('error');
+                        document.getElementById('nameError').classList.add('show');
+                        isValid = false;
+                        notificationSystem.showNotification('error', 'Invalid Name', 'Please enter a valid name (letters only, min 2 characters).');
+                    }
+
+                    // Validate phone
+                    if (!phone || !validateIndianPhoneNumber(phone)) {
+                        phoneInput.classList.add('error');
+                        document.getElementById('phoneError').classList.add('show');
+                        isValid = false;
+                        notificationSystem.showNotification('error', 'Invalid Phone', 'Please enter a valid 10-digit Indian phone number.');
+                    }
+
+                    // Validate email
+                    if (!email || !validateEmail(email)) {
+                        emailInput.classList.add('error');
+                        document.getElementById('emailError').classList.add('show');
+                        isValid = false;
+                        notificationSystem.showNotification('error', 'Invalid Email', 'Please enter a valid email address.');
+                    }
+
+                    // Validate service
+                    if (!service) {
+                        serviceSelect.classList.add('error');
+                        document.getElementById('serviceError').classList.add('show');
+                        isValid = false;
+                        notificationSystem.showNotification('error', 'Service Required', 'Please select a service.');
+                    }
+
+                    // Validate date
+                    if (!dateStr || dateStr === 'Select a date') {
+                        document.getElementById('dateError').classList.add('show');
+                        isValid = false;
+                        notificationSystem.showNotification('error', 'Date Required', 'Please select an appointment date.');
+                    }
+
+                    // Validate time slot
+                    if (!selectedTimeSlot) {
+                        document.getElementById('timeError').classList.add('show');
+                        isValid = false;
+                        notificationSystem.showNotification('error', 'Time Slot Required', 'Please select a time slot.');
+                    }
+
+                    // Validate OTP
+                    if (!isPhoneVerified) {
+                        notificationSystem.showNotification('error', 'OTP Required', 'Please verify your phone number with OTP.');
+                        otpContainer.style.display = 'block';
+                        phoneInput.focus();
+                        isValid = false;
+                    }
+
+                    if (!isValid) {
+                        // Scroll to first error
+                        const firstError = document.querySelector('.form-control.error, .error-message.show');
+                        if (firstError) {
+                            firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        }
+                        return;
+                    }
+
+                    // Check slot reservation
+                    const slotKey = `${selectedDate.toISOString().split('T')[0]}_${timeStr}`;
+                    if (!bookingSystem.pendingSlots[slotKey] || bookingSystem.pendingSlots[slotKey].userId !== currentUserId) {
+                        if (bookingSystem.pendingSlots[slotKey]) {
+                            const pendingSince = bookingSystem.pendingSlots[slotKey].timestamp;
+                            const now = Date.now();
+                            const timeElapsed = (now - pendingSince) / 1000;
+
+                            if (timeElapsed >= CONFIG.BOOKING_LOCK_TIMEOUT) {
+                                notificationSystem.showNotification('warning', 'Slot Expired', 'Your slot reservation has expired. Please select a new time slot.');
+                                bookingSystem.releaseSlot(selectedDate.toISOString().split('T')[0], timeStr);
+                                resetOTPVerification();
+                                bookingStatusBanner.style.display = 'none';
+                                generateTimeSlots(selectedDate);
+                                return;
+                            }
+                        } else {
+                            notificationSystem.showNotification('warning', 'Slot Invalid', 'Your slot reservation is no longer valid. Please select a new time slot.');
+                            resetOTPVerification();
+                            bookingStatusBanner.style.display = 'none';
+                            generateTimeSlots(selectedDate);
+                            return;
+                        }
+                    }
+
+                    // Check Saturday timing
+                    const dayOfWeek = selectedDate.getDay();
+                    if (dayOfWeek === 6) {
+                        const timeHour = parseInt(timeStr.split(':')[0]);
+                        const isPM = timeStr.includes('PM');
+                        const actualHour = isPM ? (timeHour === 12 ? 12 : timeHour + 12) : timeHour;
+
+                        if (actualHour >= 19) {
+                            notificationSystem.showNotification('error', 'Invalid Time', 'Saturday appointments are only available until 7:00 PM. Please select an earlier time slot.');
+                            return;
+                        }
+                    }
+
+                    // Create booking data
+                    const message = document.getElementById('message').value.trim();
+                    const bookingData = {
+                        patientName: name,
+                        phone: phone,
+                        email: email,
+                        service: service,
+                        date: selectedDate.toISOString().split('T')[0],
+                        time: timeStr,
+                        message: message,
+                        bookedAt: new Date().toISOString()
+                    };
+
+                    // Confirm booking
+                    const bookingId = bookingSystem.confirmBooking(selectedDate.toISOString().split('T')[0], timeStr, bookingData);
+
+                    if (!bookingId) {
+                        notificationSystem.showNotification('error', 'Booking Failed', 'This time slot is no longer available. Please select another slot.');
+                        resetOTPVerification();
+                        bookingStatusBanner.style.display = 'none';
+                        generateTimeSlots(selectedDate);
+                        return;
+                    }
+
+                    // Show success notification
+                    notificationSystem.showNotification('success', 'Appointment Booked!', `Booking ID: ${bookingId}\nWe will confirm via email or phone.`);
+
+                    // Show success message in form
+                    successMessage.style.display = 'block';
+                    successMessage.innerHTML = `
+                    <i class="fas fa-check-circle"></i> 
+                    <h3 style="margin-bottom: 10px;">Appointment Booked Successfully!</h3>
+                    <p>Booking ID: <strong>${bookingId}</strong></p>
+                    <p>We will confirm via email or phone.</p>
+                    <p style="margin-top: 10px; font-size: 0.9em;">Details have been saved to localStorage.</p>
+                `;
+
+                    // Scroll to success message
+                    setTimeout(() => {
+                        successMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }, 100);
+
+                    // Reset form after 5 seconds
+                    setTimeout(() => {
+                        appointmentBookingForm.reset();
+                        const today = new Date();
+                        selectDate(today);
+                        successMessage.style.display = 'none';
+                        bookingStatusBanner.style.display = 'none';
+
+                        resetOTPVerification();
+                        otpContainer.style.display = 'none';
+
+                        // Clear all field styles
+                        document.querySelectorAll('.form-control').forEach(field => {
+                            field.classList.remove('error', 'success');
+                        });
+                        document.querySelectorAll('.error-message').forEach(error => {
+                            error.classList.remove('show');
+                        });
+
+                        // Show final success notification
+                        notificationSystem.showNotification('success', 'Appointment Confirmed!',
+                            `Booking ID: ${bookingId}\nName: ${name}\nService: ${service}\nDate: ${selectedDate.toLocaleDateString('en-IN')}\nTime: ${timeStr}`);
+                    }, 5000);
+                });
+            }
+
+            // ========== 7. INITIALIZE EVERYTHING ==========
+            document.addEventListener('DOMContentLoaded', () => {
+                initNavigation();
+                initCalendar();
+                initFormValidation();
+                initOTP();
+                initForms();
+
+                // Update footer year
+                const currentYear = new Date().getFullYear();
+                const yearElement = document.querySelector('.footer-bottom p');
+                if (yearElement) {
+                    yearElement.innerHTML = yearElement.innerHTML.replace('2025', currentYear);
+                }
+
+                // Close mobile menu on Escape key
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape' && navMenu.classList.contains('active')) {
+                        navMenu.classList.remove('active');
+                        mobileOverlay.classList.remove('active');
+                        navToggle.innerHTML = '<i class="fas fa-bars"></i>';
+                        document.body.style.overflow = '';
+                    }
+                });
+
+                // Prevent form submission on Enter key in name field
+                fullNameInput.addEventListener('keypress', function (e) {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                    }
+                });
+            });
+        </script>
+        <script type="module" src="appointment-firebase.js"></script>
+
+
+
+
+        <script type="module">
+            // Import the functions you need from the SDKs you need
+            import { initializeApp } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-app.js";
+            import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-analytics.js";
+            // TODO: Add SDKs for Firebase products that you want to use
+            // https://firebase.google.com/docs/web/setup#available-libraries
+
+            // Your web app's Firebase configuration
+            // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+            const firebaseConfig = {
+                apiKey: "AIzaSyDfx5dhThNwd_3M-DAxoAkVfzM2e5kcs5k",
+                authDomain: "anandi-clinic.firebaseapp.com",
+                databaseURL: "https://anandi-clinic-default-rtdb.firebaseio.com",
+                projectId: "anandi-clinic",
+                storageBucket: "anandi-clinic.firebasestorage.app",
+                messagingSenderId: "276758943271",
+                appId: "1:276758943271:web:bbedbd3e2c427b620de002",
+                measurementId: "G-MXNRKQ3Y0X"
+            };
+
+            // Initialize Firebase
+            const app = initializeApp(firebaseConfig);
+            const analytics = getAnalytics(app);
+        </script>
+
+        <script src="appointment.js" type="module"></script>
+
+
+</body>
+
+</html>
